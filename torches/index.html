@@ -283,13 +283,42 @@ div.pick:hover{transform:none;box-shadow:none}
 .btn.two{height:auto;min-height:44px;padding:9px 22px;line-height:1.5;text-align:center;justify-content:center}
 footer .in{flex-direction:column}
 footer a{color:var(--ink)}
+
+/* 2026-11-29 リールから来た人向け：最初の画面で「11万円→約2万円」と「登録で3,000円」を見せる */
+.hero h1{font-size:clamp(30px,6vw,56px)}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:34px auto 0;text-align:left}
+.ans>[hidden]{display:none}
+.ans:has(>[hidden]){grid-template-columns:minmax(0,400px);justify-content:center}
+.ans>div{border-radius:var(--r-lg);padding:22px 22px 18px;display:flex;flex-direction:column;gap:4px}
+.ans .y{background:radial-gradient(110% 100% at 0% 100%,#fff4cf 0%,#ffdb7a 55%,#ffc43a 100%)}
+.ans .g{background:radial-gradient(110% 100% at 100% 0%,#e3f6da 0%,#a8e08f 50%,#6fc455 100%)}
+.ans small{font-size:12.5px;font-weight:500;line-height:1.5}
+.ans .num{font-family:var(--en);font-weight:600;font-size:clamp(40px,5vw,52px);letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.ans .num em{font-style:normal;font-family:var(--jp);font-size:16px;margin-left:4px}
+.ans p{font-size:12.5px;line-height:1.6}
+.ans .tag{align-self:flex-start;margin-top:8px;font-size:11.5px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.72)}
+.ans a{margin-top:10px;font-size:13px;font-weight:500;color:var(--ink)}
+.hero .risk-line{margin-top:16px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.hero .risk-line a{color:var(--ink)}
+@media (max-width:620px){.ans{grid-template-columns:1fr}}
+.hint{max-width:560px;margin:28px auto 0;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:18px 22px;font-size:13.5px;line-height:1.8;text-align:center}
+.hint b{display:block;font-size:14.5px;margin-bottom:4px}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.12);transform:translateY(160%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky span{font-size:11px;color:var(--sub);line-height:1.4}
+.sticky .btn{margin-left:auto;height:40px;padding:0 18px;font-size:13px}
+@media (min-width:721px){.sticky{display:none}}
+@media (prefers-reduced-motion:reduce){.sticky{transition:none}}
+.banner{max-width:760px;margin:40px auto 0}
+.banner img{display:block;width:100%;height:auto;border-radius:var(--r-lg)}
+.banner .note{text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
 <nav class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="/" id="logo" aria-label="トップページへ"></a>
-    <div class="nav-links"><a href="#reasons">3つの理由</a><a href="#simulation">No.75の試算</a><a href="#campaign" data-campaign hidden>キャンペーン</a><a href="#risk">注意点</a><a href="#steps">はじめ方</a></div>
+    <div class="nav-links"><a href="#simulation">11万円の試算</a><a href="#campaign" data-campaign hidden>3,000円キャンペーン</a><a href="#risk">注意点</a><a href="#steps">はじめ方</a><a href="#reasons">3つの理由</a></div>
     <a class="btn ghost" href="https://www.instagram.com/hikaru_money__/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </nav>
@@ -297,14 +326,202 @@ footer a{color:var(--ink)}
 <header class="hero in" id="top">
   <span class="pill pr"><i>PR</i>このページはアフィリエイト広告を含みます</span>
   <div class="avatar idle" id="heroAvatar" role="button" tabindex="0" aria-label="めんだこさんを跳ねさせる"></div>
-  <h1>将来も大切。<br>でも、今の暮らしも<br>楽しみたい。</h1>
-  <p class="lead">トーチーズは、<br>みんなでお金を出しあって<br>不動産に投資するサービスだよ。</p>
+  <h1>11万円で、<br>約2万円の想定。<span data-campaign hidden><br>登録だけで3,000円。</span></h1>
+  <p class="lead">トーチーズの次の募集「No.75」と、<br>いま開催中のキャンペーンの話だよ。</p>
+  <div class="ans">
+    <div class="y">
+      <small>① No.75に11万円なら<br>（12か月の予定）</small>
+      <div class="num">19,259<em>円</em></div>
+      <p>税金を引いた後で、約2万円の想定。<br>引く前は24,200円だよ。</p>
+      <span class="tag">募集 12月2日 12:00〜・先着順</span>
+      <a href="#simulation">試算をくわしく見る ↓</a>
+    </div>
+    <div class="g" data-campaign hidden>
+      <small>② 本会員登録まで<br>終えた人に</small>
+      <div class="num">3,000<em>円</em></div>
+      <p>現金でもらえるよ。<br>投資しなくてもOK。</p>
+      <span class="tag">2027年1月31日まで</span>
+      <a href="#campaign">条件をくわしく見る ↓</a>
+    </div>
+  </div>
+  <p class="risk-line">元本保証はなくて、<br>想定利回りは約束じゃないよ。<br><a href="#risk">先に注意点を見る</a></p>
   <div class="ctas">
-    <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-fv">TORCHES公式サイトを見る</a>
-    <a class="btn ghost" href="#risk">先に注意点を見る</a>
+    <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-fv">公式サイトで無料登録する</a>
+    <a class="btn ghost" href="#steps">登録のしかたを見る</a>
   </div>
   <p class="note">PR｜TORCHES公式サイトに移動するよ</p>
 </header>
+
+<!-- No.75の試算 -->
+<section class="sec in" id="simulation">
+  <div class="sec-head">
+    <span class="eyebrow">Simulation</span>
+    <h2>次の募集、No.75に<br>11万円なら？</h2>
+    <p>2026年12月2日から募集が始まる<br>ファンドの条件で試算したよ。</p>
+  </div>
+  <figure class="banner">
+    <picture>
+      <source media="(max-width:620px)" srcset="/assets/torches/no75-contract-square.jpg" width="1080" height="1080">
+      <img src="/assets/torches/no75-contract-wide.jpg" width="1200" height="628" alt="No.75 新潟県村上市データセンター用地ファンド。売買契約締結済み・先着式。想定利回り年利22.0%、募集期間12月2日〜12月14日、運用期間約12か月" loading="lazy">
+    </picture>
+    <figcaption class="note">画像：TORCHES提供</figcaption>
+  </figure>
+  <div class="about">
+    <div class="stat yellow">
+      <small>11万円・12か月（予定）の<br>想定の利益</small>
+      <div class="num">19,259<em>円</em></div>
+      <span class="arrow">税金を引いた後。<br>税金を引く前は24,200円</span>
+    </div>
+    <div class="about-text">
+      <h3>No.75 新潟県村上市<br>データセンター<br>用地ファンド</h3>
+      <div class="rows">
+        <div class="row"><i class="dot"></i><div><b>想定利回り 年22.0%</b><span>1年間で何%の利益をめざすかの目安</span></div></div>
+        <div class="row"><i class="dot"></i><div><b>運用 12か月（予定）</b><span>2026年12月18日〜2027年12月17日</span></div></div>
+        <div class="row"><i class="dot"></i><div><b>最低10万円・先着順</b><span>1口1万円・10口から</span></div></div>
+      </div>
+      <p>11万円 × 年22% ＝ 24,200円。<br>ここから税金20.42%が<br>先に引かれて、19,259円の想定だよ。</p>
+    </div>
+  </div>
+  <div class="steps3">
+    <div class="step"><div class="m-peek" data-m="yellow" data-face="happy"></div><b>1</b><h3>募集</h3><p>2026年12月2日 12:00〜<br>12月14日 15:00<br>（先着順）</p></div>
+    <div class="step"><b>2</b><h3>入金</h3><p>決まったら、<br>12月14日 15:00までに<br>振り込む（着金が必要）</p></div>
+    <div class="step"><b>3</b><h3>運用・払い戻し</h3><p>運用は12月18日から<br>12か月の予定。<br>払い戻し期日は<br>2027年12月31日</p></div>
+  </div>
+  <div class="faq">
+    <details><summary>このファンドのしくみは？</summary><p>データセンター用の土地を買って、<br>売ったときの利益を分ける<br>しくみだよ（キャピタル型）。<br>公式サイトによると、<br>売却先の会社とは<br>売買契約をむすんでいるよ。</p></details>
+    <details><summary>損をしたときは？</summary><p>運営会社が全体の約10%を<br>先に出していて（劣後出資）、<br>損が出たときは、<br>まずその分から負担するしくみ。<br>それを超える損が出ると、<br>投資した人の元本も減るよ。</p></details>
+  </div>
+  <p class="note" style="text-align:center;margin-top:16px">2026年11月29日に公式サイトで確認。<br>あくまで試算で、<br>利益も元本も約束されていないよ。<br>想定より少なくなることや、<br>戻るのが遅れることもあるよ。</p>
+  <div class="ctas-c">
+    <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-sim">公式サイトで無料登録する</a>
+  </div>
+  <p class="note" style="text-align:center;margin-top:10px">PR｜TORCHES公式サイトに移動するよ</p>
+</section>
+
+<!-- キャンペーン（下のスクリプトの CAMPAIGN で切り替え） -->
+<section class="sec in" id="campaign" data-campaign hidden>
+  <div class="sec-head">
+    <span class="eyebrow">Campaign</span>
+    <h2>登録だけで、<br>現金3,000円</h2>
+    <p>いま開催中の<br>新規投資家応援キャンペーンだよ。<br>このページのリンクから登録しても<br>対象になるよ（2026年11月2日に確認）。</p>
+  </div>
+  <figure class="banner">
+    <picture>
+      <source media="(max-width:620px)" srcset="/assets/torches/no75-campaign-square.jpg" width="1080" height="1080">
+      <img src="/assets/torches/no75-campaign-wide.jpg" width="1200" height="628" alt="無料本会員登録完了で3,000円の現金をプレゼント。No.75 新潟県村上市データセンター用地ファンド、想定利回り年利22.0%、運用期間約12か月、募集期間12月2日〜12月14日" loading="lazy">
+    </picture>
+    <figcaption class="note">画像：TORCHES提供</figcaption>
+  </figure>
+  <div class="picks two">
+    <div class="pick">
+      <div class="panel yellow">
+        <div class="card">
+          <small>はじめての人の特典（合計）</small>
+          <div class="row"><i class="ck done"></i><div><b>本会員登録まで完了</b><span>現金3,000円</span></div></div>
+          <div class="row on"><i class="ck"></i><div><b>はじめての投資が10万円以上</b><span>合計4,000円〜</span></div></div>
+          <div class="row"><i class="ck"></i><div><b>はじめての投資が500万円以上</b><span>合計60,000円</span></div></div>
+        </div>
+        <div class="float-m" style="right:14px;top:12px" data-m="yellow"></div>
+      </div>
+      <div class="pbody">
+        <span class="worry">2027年1月31日まで（延長）</span>
+        <h3>新規投資家<br>応援キャンペーン</h3>
+        <p>期間中に仮登録して、<br>本会員登録まで終えると<br>現金3,000円。<br>投資しなくてもOKだよ。</p>
+        <div class="meta"><span>登録だけでも対象</span><span>ポイントサイト経由は対象外</span></div>
+      </div>
+    </div>
+    <div class="pick">
+      <div class="panel coral">
+        <div class="card">
+          <small>No.75に11万円なら</small>
+          <div class="big">1,650<em>円</em></div>
+          <div class="row"><i class="ck"></i><div><b>投資した金額の1.5%</b><span>2027年1月末に振込の予定</span></div></div>
+        </div>
+        <div class="float-m" style="right:14px;top:12px" data-m="coral" data-face="happy"></div>
+      </div>
+      <div class="pbody">
+        <span class="worry">No.75に投資した人</span>
+        <h3>No.75限定<br>キャッシュバック</h3>
+        <p>申し込みと入金まで終えると、<br>投資した金額の1.5%が<br>現金で戻ってくるよ。</p>
+        <div class="meta"><span>ほかのキャンペーンと併用OK</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="faq">
+    <details><summary>はじめての投資の特典、全部の金額は？</summary><p>登録の3,000円を含んだ合計だよ。<br>10万円未満：3,000円（登録分のみ）<br>10万〜50万円未満：4,000円<br>50万〜100万円未満：6,000円<br>100万〜300万円未満：10,000円<br>300万〜500万円未満：30,000円<br>500万円以上：60,000円<br>2026年11月1日〜2027年1月31日に<br>募集が始まったファンドが対象。<br>No.75も、この期間に入っているよ。</p></details>
+    <details><summary>いつ振り込まれる？</summary><p>登録の特典は、<br>登録した月の翌月末ごろ。<br>投資の特典は、<br>そのファンドの運用が始まった月の<br>翌月末ごろだよ。<br>No.75のキャッシュバックは、<br>2027年1月末の予定。</p></details>
+    <details><summary>対象にならないのは？</summary><p>仮登録だけで止まっている人、<br>ポイントサイト経由の人、<br>退会して登録しなおした人、<br>振込の前に退会した人は対象外。<br>投資の特典は、<br>はじめて出資する人だけで、<br>複数のファンドの金額は<br>合算されないよ。<br>すでに本会員で、<br>まだ投資していない人は、<br>3,000円を引いた額になるよ。<br>キャンセル・クーリングオフ・<br>ファンド不成立のときも対象外。</p></details>
+  </div>
+  <p class="note" style="text-align:center;margin-top:16px">2026年11月29日に公式の案内<br>（torches.fund/blog/397・398）で確認。<br>予告なく変わったり、<br>終わったりすることがあるよ。<br>特典のために、<br>無理に投資額を増やさないでね。</p>
+  <div class="ctas-c">
+    <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-campaign">公式サイトで無料登録する</a>
+  </div>
+  <p class="note" style="text-align:center;margin-top:10px">PR｜TORCHES公式サイトに移動するよ</p>
+</section>
+
+<!-- 注意点 -->
+<section class="sec in" id="risk">
+  <div class="sec-head">
+    <span class="eyebrow">Risk</span>
+    <h2>どんなしくみ？<br>減ることもある？</h2>
+    <p>いいところだけじゃなく、<br>ここも知っておいてね。</p>
+  </div>
+  <div class="about">
+    <div class="stat coral">
+      <small>投資だから</small>
+      <div class="num word">元本保証なし</div>
+      <span class="arrow">減ることも、<br>戻るのが遅れることもあるよ</span>
+    </div>
+    <div class="about-text">
+      <h3>お金のもとは、<br>家賃と、売ったときの利益</h3>
+      <p>みんなのお金で、<br>運営会社が物件を買う。<br>貸したり売ったりした結果に応じて、<br>出した額に合わせて受け取るよ。<br>そのぶん、値下がりの影響も受けるよ。</p>
+      <div class="rows">
+        <div class="row"><i class="dot warn"></i><div><b>元本割れ</b><span>想定より安くしか売れないと減る</span></div></div>
+        <div class="row"><i class="dot warn"></i><div><b>予定どおり増えない</b><span>想定利回りは、あくまで目安</span></div></div>
+        <div class="row"><i class="dot warn"></i><div><b>期間が延びる</b><span>売却が決まらないと延びることも</span></div></div>
+        <div class="row"><i class="dot warn"></i><div><b>途中で引き出せない</b><span>原則、終わるまで解約できない</span></div></div>
+        <div class="row"><i class="dot warn"></i><div><b>運営会社のリスク</b><span>会社がつぶれると戻らないことも</span></div></div>
+        <div class="row"><i class="dot warn"></i><div><b>物件のリスク</b><span>災害・欠陥・借り手が決まらない など</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ctas-c">
+    <a class="btn ghost" href="https://www.torches.fund/pages/risks" target="_blank" rel="noopener">公式のリスク説明を読む</a>
+  </div>
+</section>
+
+<!-- はじめ方 -->
+<section class="sec in" id="steps">
+  <div class="sec-head">
+    <span class="eyebrow">How to start</span>
+    <h2>登録から<br>投資するまで</h2>
+    <p>会員登録だけでは、<br>投資したことにはならないよ。</p>
+    <div class="hint"><b>No.75は先着順</b>本人確認の審査には、<br>1〜2営業日ほどかかるよ。<br>12月2日 12:00の募集開始までに、<br>登録を終えておくと安心だよ。</div>
+  </div>
+  <div class="steps3">
+    <div class="step"><div class="m-peek" data-m="pink" data-face="happy"></div><b>1</b><h3>無料会員登録</h3><p>メールで登録して、<br>名前や口座を入力する</p></div>
+    <div class="step"><b>2</b><h3>本人確認・審査</h3><p>書類と顔をスマホで撮影。<br>審査が終わってから<br>1〜2営業日ほどで完了</p></div>
+    <div class="step"><b>3</b><h3>申し込み・入金</h3><p>条件とリスクを読んで申し込み。<br>決まったら、期限までに振り込む。<br>先着や抽選で<br>投資できないこともあるよ</p></div>
+  </div>
+  <div class="faq">
+    <details><summary>用意するものは？</summary><p>スマホ、<br>免許証かマイナンバーカード、<br>自分名義の口座<br>（通帳かキャッシュカード）、<br>メールアドレスだよ。<br>本人確認は、途中でページを離れると<br>最初からやり直しになるから、<br>時間のあるときにやってね。</p></details>
+    <details><summary>実際の登録画面で見る<br>（10ステップ）</summary>
+      <div class="shots"><p>自分が登録したとき（2026年2月）の<br>画面だよ。今は少し変わっているかも。</p>
+      <div class="picks two" style="margin-top:14px">
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/00-top.jpg" alt="TORCHES公式サイトの最初の画面。「まずは無料で会員登録」のボタン（写真の部分は省略）" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">01</span><h3>公式サイトを開く</h3><p>「まずは無料で会員登録」を押す。<br>この画面だけ2026年11月のもの。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/01-signup.jpg" alt="会員登録の画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">02</span><h3>メールで会員登録</h3><p>メールアドレスとパスワードを入れて、<br>「登録する」を押す。<br>パスワードは半角8〜32文字で、<br>数字・大文字・小文字を入れる。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/02-mail.jpg" alt="仮登録完了のお知らせメール（URLはぼかし）" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">03</span><h3>届いたメールを開く</h3><p>本文のリンクを押す。<br>リンクの期限は24時間。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/03-basic.jpg" alt="基本情報の入力画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">04</span><h3>名前や住所を入力</h3><p>電話番号と郵便番号は、<br>ハイフンなしで入力。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/04-suitability.jpg" alt="投資適合性の入力画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">05</span><h3>質問に答える</h3><p>職業や投資の経験などを、<br>あてはまるものから選ぶだけ。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/05-bank.jpg" alt="口座情報の入力画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">06</span><h3>受け取り口座を登録</h3><p>通帳かキャッシュカードの写真は、<br>銀行名・支店番号・口座番号・<br>名義が見えるように撮る。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><div class="none">個人情報が<br>写るため<br>画像なし</div></div></div><div class="pbody"><span class="worry">07</span><h3>入力内容を見直す</h3><p>3つの書類を読んでから、<br>「同意・承諾して送信する」を押す。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/06-kyc.jpg" alt="本人確認方法の選択画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">08</span><h3>本人確認の方法を選ぶ</h3><p>「オンライン本人確認」を選ぶ。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/07-document.jpg" alt="本人確認書類の選択画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">09</span><h3>書類と顔を撮影</h3><p>書類の表・斜め・裏と、<br>自分の顔を撮る。<br>有効期限内の書類を使ってね。</p></div></div>
+        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/08-done.jpg" alt="申請完了の画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">10</span><h3>申請完了・審査を待つ</h3><p>不備があるときは、<br>2〜5営業日以内に<br>メールで連絡が来るよ。</p></div></div>
+      </div></div>
+    </details>
+  </div>
+</section>
 
 <!-- 3つの理由 -->
 <section class="sec in" id="reasons">
@@ -366,126 +583,6 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
-<!-- No.75の試算 -->
-<section class="sec in" id="simulation">
-  <div class="sec-head">
-    <span class="eyebrow">Simulation</span>
-    <h2>次の募集、No.75に<br>11万円なら？</h2>
-    <p>2026年12月2日から募集が始まる<br>ファンドの条件で試算したよ。</p>
-  </div>
-  <div class="about">
-    <div class="stat yellow">
-      <small>11万円・12か月（予定）の<br>想定の利益</small>
-      <div class="num">19,259<em>円</em></div>
-      <span class="arrow">税金を引いた後。<br>税金を引く前は24,200円</span>
-    </div>
-    <div class="about-text">
-      <h3>No.75 新潟県村上市<br>データセンター<br>用地ファンド</h3>
-      <div class="rows">
-        <div class="row"><i class="dot"></i><div><b>想定利回り 年22.0%</b><span>1年間で何%の利益をめざすかの目安</span></div></div>
-        <div class="row"><i class="dot"></i><div><b>運用 12か月（予定）</b><span>2026年12月18日〜2027年12月17日</span></div></div>
-        <div class="row"><i class="dot"></i><div><b>最低10万円・先着順</b><span>1口1万円・10口から</span></div></div>
-      </div>
-      <p>11万円 × 年22% ＝ 24,200円。<br>ここから税金20.42%が<br>先に引かれて、19,259円の想定だよ。</p>
-    </div>
-  </div>
-  <div class="steps3">
-    <div class="step"><div class="m-peek" data-m="yellow" data-face="happy"></div><b>1</b><h3>募集</h3><p>2026年12月2日 12:00〜<br>12月14日 15:00<br>（先着順）</p></div>
-    <div class="step"><b>2</b><h3>入金</h3><p>決まったら、<br>12月14日 15:00までに<br>振り込む（着金が必要）</p></div>
-    <div class="step"><b>3</b><h3>運用・払い戻し</h3><p>運用は12月18日から<br>12か月の予定。<br>払い戻し期日は<br>2027年12月31日</p></div>
-  </div>
-  <div class="faq">
-    <details><summary>このファンドのしくみは？</summary><p>データセンター用の土地を買って、<br>売ったときの利益を分ける<br>しくみだよ（キャピタル型）。<br>公式サイトによると、<br>売却先の会社とは<br>売買契約をむすんでいるよ。</p></details>
-    <details><summary>損をしたときは？</summary><p>運営会社が全体の約10%を<br>先に出していて（劣後出資）、<br>損が出たときは、<br>まずその分から負担するしくみ。<br>それを超える損が出ると、<br>投資した人の元本も減るよ。</p></details>
-  </div>
-  <p class="note" style="text-align:center;margin-top:16px">2026年11月29日に公式サイトで確認。<br>あくまで試算で、<br>利益も元本も約束されていないよ。<br>想定より少なくなることや、<br>戻るのが遅れることもあるよ。</p>
-  <div class="ctas-c">
-    <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-sim">TORCHES公式サイトを見る</a>
-  </div>
-  <p class="note" style="text-align:center;margin-top:10px">PR｜TORCHES公式サイトに移動するよ</p>
-</section>
-
-<!-- キャンペーン（下のスクリプトの CAMPAIGN で切り替え） -->
-<section class="sec in" id="campaign" data-campaign hidden>
-  <div class="sec-head">
-    <span class="eyebrow">Campaign</span>
-    <h2>いま開催中の<br>キャンペーン</h2>
-    <p>このページのリンクから登録しても、<br>新規投資家応援キャンペーンの<br>対象になるよ（2026年11月2日に確認）。</p>
-  </div>
-  <div class="picks two">
-    <div class="pick">
-      <div class="panel yellow">
-        <div class="card">
-          <small>はじめての人の特典（合計）</small>
-          <div class="row"><i class="ck done"></i><div><b>本会員登録まで完了</b><span>現金3,000円</span></div></div>
-          <div class="row on"><i class="ck"></i><div><b>はじめての投資が10万円以上</b><span>合計4,000円〜</span></div></div>
-          <div class="row"><i class="ck"></i><div><b>はじめての投資が500万円以上</b><span>合計60,000円</span></div></div>
-        </div>
-        <div class="float-m" style="right:14px;top:12px" data-m="yellow"></div>
-      </div>
-      <div class="pbody">
-        <span class="worry">2027年1月31日まで（延長）</span>
-        <h3>新規投資家<br>応援キャンペーン</h3>
-        <p>期間中に仮登録して、<br>本会員登録まで終えると<br>現金3,000円。<br>投資しなくてもOKだよ。</p>
-        <div class="meta"><span>登録だけでも対象</span><span>ポイントサイト経由は対象外</span></div>
-      </div>
-    </div>
-    <div class="pick">
-      <div class="panel coral">
-        <div class="card">
-          <small>No.75に11万円なら</small>
-          <div class="big">1,650<em>円</em></div>
-          <div class="row"><i class="ck"></i><div><b>投資した金額の1.5%</b><span>2027年1月末に振込の予定</span></div></div>
-        </div>
-        <div class="float-m" style="right:14px;top:12px" data-m="coral" data-face="happy"></div>
-      </div>
-      <div class="pbody">
-        <span class="worry">No.75に投資した人</span>
-        <h3>No.75限定<br>キャッシュバック</h3>
-        <p>申し込みと入金まで終えると、<br>投資した金額の1.5%が<br>現金で戻ってくるよ。</p>
-        <div class="meta"><span>ほかのキャンペーンと併用OK</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="faq">
-    <details><summary>はじめての投資の特典、全部の金額は？</summary><p>登録の3,000円を含んだ合計だよ。<br>10万円未満：3,000円（登録分のみ）<br>10万〜50万円未満：4,000円<br>50万〜100万円未満：6,000円<br>100万〜300万円未満：10,000円<br>300万〜500万円未満：30,000円<br>500万円以上：60,000円<br>2026年11月1日〜2027年1月31日に<br>募集が始まったファンドが対象。<br>No.75も、この期間に入っているよ。</p></details>
-    <details><summary>いつ振り込まれる？</summary><p>登録の特典は、<br>登録した月の翌月末ごろ。<br>投資の特典は、<br>そのファンドの運用が始まった月の<br>翌月末ごろだよ。<br>No.75のキャッシュバックは、<br>2027年1月末の予定。</p></details>
-    <details><summary>対象にならないのは？</summary><p>仮登録だけで止まっている人、<br>ポイントサイト経由の人、<br>退会して登録しなおした人、<br>振込の前に退会した人は対象外。<br>投資の特典は、<br>はじめて出資する人だけで、<br>複数のファンドの金額は<br>合算されないよ。<br>すでに本会員で、<br>まだ投資していない人は、<br>3,000円を引いた額になるよ。<br>キャンセル・クーリングオフ・<br>ファンド不成立のときも対象外。</p></details>
-  </div>
-  <p class="note" style="text-align:center;margin-top:16px">2026年11月29日に公式の案内<br>（torches.fund/blog/397・398）で確認。<br>予告なく変わったり、<br>終わったりすることがあるよ。<br>特典のために、<br>無理に投資額を増やさないでね。</p>
-</section>
-
-<!-- 注意点 -->
-<section class="sec in" id="risk">
-  <div class="sec-head">
-    <span class="eyebrow">Risk</span>
-    <h2>どんなしくみ？<br>減ることもある？</h2>
-    <p>いいところだけじゃなく、<br>ここも知っておいてね。</p>
-  </div>
-  <div class="about">
-    <div class="stat coral">
-      <small>投資だから</small>
-      <div class="num word">元本保証なし</div>
-      <span class="arrow">減ることも、<br>戻るのが遅れることもあるよ</span>
-    </div>
-    <div class="about-text">
-      <h3>お金のもとは、<br>家賃と、売ったときの利益</h3>
-      <p>みんなのお金で、<br>運営会社が物件を買う。<br>貸したり売ったりした結果に応じて、<br>出した額に合わせて受け取るよ。<br>そのぶん、値下がりの影響も受けるよ。</p>
-      <div class="rows">
-        <div class="row"><i class="dot warn"></i><div><b>元本割れ</b><span>想定より安くしか売れないと減る</span></div></div>
-        <div class="row"><i class="dot warn"></i><div><b>予定どおり増えない</b><span>想定利回りは、あくまで目安</span></div></div>
-        <div class="row"><i class="dot warn"></i><div><b>期間が延びる</b><span>売却が決まらないと延びることも</span></div></div>
-        <div class="row"><i class="dot warn"></i><div><b>途中で引き出せない</b><span>原則、終わるまで解約できない</span></div></div>
-        <div class="row"><i class="dot warn"></i><div><b>運営会社のリスク</b><span>会社がつぶれると戻らないことも</span></div></div>
-        <div class="row"><i class="dot warn"></i><div><b>物件のリスク</b><span>災害・欠陥・借り手が決まらない など</span></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="ctas-c">
-    <a class="btn ghost" href="https://www.torches.fund/pages/risks" target="_blank" rel="noopener">公式のリスク説明を読む</a>
-  </div>
-</section>
-
 <!-- 実績 -->
 <section class="sec in" id="record">
   <div class="sec-head">
@@ -527,38 +624,6 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
-<!-- はじめ方 -->
-<section class="sec in" id="steps">
-  <div class="sec-head">
-    <span class="eyebrow">How to start</span>
-    <h2>登録から<br>投資するまで</h2>
-    <p>会員登録だけでは、<br>投資したことにはならないよ。</p>
-  </div>
-  <div class="steps3">
-    <div class="step"><div class="m-peek" data-m="pink" data-face="happy"></div><b>1</b><h3>無料会員登録</h3><p>メールで登録して、<br>名前や口座を入力する</p></div>
-    <div class="step"><b>2</b><h3>本人確認・審査</h3><p>書類と顔をスマホで撮影。<br>審査が終わってから<br>1〜2営業日ほどで完了</p></div>
-    <div class="step"><b>3</b><h3>申し込み・入金</h3><p>条件とリスクを読んで申し込み。<br>決まったら、期限までに振り込む。<br>先着や抽選で<br>投資できないこともあるよ</p></div>
-  </div>
-  <div class="faq">
-    <details><summary>用意するものは？</summary><p>スマホ、<br>免許証かマイナンバーカード、<br>自分名義の口座<br>（通帳かキャッシュカード）、<br>メールアドレスだよ。<br>本人確認は、途中でページを離れると<br>最初からやり直しになるから、<br>時間のあるときにやってね。</p></details>
-    <details><summary>実際の登録画面で見る<br>（10ステップ）</summary>
-      <div class="shots"><p>自分が登録したとき（2026年2月）の<br>画面だよ。今は少し変わっているかも。</p>
-      <div class="picks two" style="margin-top:14px">
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/00-top.jpg" alt="TORCHES公式サイトの最初の画面。「まずは無料で会員登録」のボタン（写真の部分は省略）" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">01</span><h3>公式サイトを開く</h3><p>「まずは無料で会員登録」を押す。<br>この画面だけ2026年11月のもの。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/01-signup.jpg" alt="会員登録の画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">02</span><h3>メールで会員登録</h3><p>メールアドレスとパスワードを入れて、<br>「登録する」を押す。<br>パスワードは半角8〜32文字で、<br>数字・大文字・小文字を入れる。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/02-mail.jpg" alt="仮登録完了のお知らせメール（URLはぼかし）" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">03</span><h3>届いたメールを開く</h3><p>本文のリンクを押す。<br>リンクの期限は24時間。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/03-basic.jpg" alt="基本情報の入力画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">04</span><h3>名前や住所を入力</h3><p>電話番号と郵便番号は、<br>ハイフンなしで入力。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/04-suitability.jpg" alt="投資適合性の入力画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">05</span><h3>質問に答える</h3><p>職業や投資の経験などを、<br>あてはまるものから選ぶだけ。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/05-bank.jpg" alt="口座情報の入力画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">06</span><h3>受け取り口座を登録</h3><p>通帳かキャッシュカードの写真は、<br>銀行名・支店番号・口座番号・<br>名義が見えるように撮る。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><div class="none">個人情報が<br>写るため<br>画像なし</div></div></div><div class="pbody"><span class="worry">07</span><h3>入力内容を見直す</h3><p>3つの書類を読んでから、<br>「同意・承諾して送信する」を押す。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/06-kyc.jpg" alt="本人確認方法の選択画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">08</span><h3>本人確認の方法を選ぶ</h3><p>「オンライン本人確認」を選ぶ。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/07-document.jpg" alt="本人確認書類の選択画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">09</span><h3>書類と顔を撮影</h3><p>書類の表・斜め・裏と、<br>自分の顔を撮る。<br>有効期限内の書類を使ってね。</p></div></div>
-        <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/08-done.jpg" alt="申請完了の画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">10</span><h3>申請完了・審査を待つ</h3><p>不備があるときは、<br>2〜5営業日以内に<br>メールで連絡が来るよ。</p></div></div>
-      </div></div>
-    </details>
-  </div>
-</section>
-
 <!-- よくある質問 -->
 <section class="sec in" id="faq">
   <div class="sec-head"><span class="eyebrow">FAQ</span><h2>よくある質問</h2></div>
@@ -574,14 +639,16 @@ footer a{color:var(--ink)}
 
 <section class="end in" id="last">
   <div class="avatar idle" id="endAvatar" role="button" tabindex="0" aria-label="めんだこさんを跳ねさせる"></div>
-  <h2>まずは公式サイトで、<br>募集中の案件を<br>のぞいてみよう。</h2>
+  <h2>No.75の募集は<br>12月2日 12:00から。<br>登録は早めにね。</h2>
   <p>会員登録は無料。<br>わからないことは、<br>InstagramのDMで聞いてね。</p>
   <div class="ctas">
-    <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-bottom">TORCHES公式サイトを見る</a>
+    <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-bottom">公式サイトで無料登録する</a>
     <a class="btn ghost" href="https://www.instagram.com/hikaru_money__/" target="_blank" rel="noopener">Instagramで質問する</a>
   </div>
   <p class="note">PR｜TORCHES公式サイトに移動するよ</p>
 </section>
+
+<div class="sticky" id="sticky"><span>PR｜TORCHES<br>公式サイトへ</span><a class="btn dark" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-sticky">無料登録する</a></div>
 
 <footer><div class="in">
   <span>このページはアフィリエイト広告（PR）を含みます。<br>投資にはリスクがあって、元本は保証されないよ。<br>想定利回りは、将来の成果を<br>約束するものではないよ。<br>数字は2026年11月時点で、<br>TORCHES公式サイトから確認したもの。<br>最終的な判断は、自分でしてね。</span>
@@ -653,6 +720,7 @@ var CAMPAIGN = { on: true, end: '2027-01-31' };
   document.querySelectorAll('[data-m]').forEach(el=>{el.innerHTML=mochi({...NG,color:el.dataset.m,face:el.dataset.face||'normal',look:el.classList.contains('float-m')?'left':'none'});});
   function hop(el){const s=el.querySelector('svg');if(!s)return;s.classList.remove('hop');void s.getBoundingClientRect();s.classList.add('hop');}
   document.querySelectorAll('.avatar').forEach(el=>{el.addEventListener('click',()=>hop(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hop(el);}});});
+  const st=$('#sticky'),hero=$('#top'),last=$('#last');const onSt=()=>{const h=hero.getBoundingClientRect().bottom<0,l=last.getBoundingClientRect().top<innerHeight;st.classList.toggle('show',h&&!l);};addEventListener('scroll',onSt,{passive:true});onSt();
   const nav=$('#nav');const onS=()=>nav.classList.toggle('float',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 })();
 </script>
