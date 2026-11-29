@@ -60,6 +60,7 @@ p{margin:0}
 .avatar{width:120px;margin:0 auto 18px;cursor:pointer}
 .avatar svg{display:block;width:100%;height:auto}
 .hero h1{font-size:clamp(34px,6.4vw,64px);line-height:1.22}
+.hero .h1-note{margin:12px auto 0;font-size:13px;line-height:1.7;color:var(--sub)}
 .hero .lead{margin:18px auto 0;max-width:30em;font-size:clamp(17px,2.2vw,22px);line-height:1.6;color:var(--sub)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
 
@@ -222,6 +223,34 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 /* よくある質問 */
 .faq{max-width:720px;margin:36px auto 0;border-top:1px solid var(--line)}
+.flow{display:flex;flex-direction:column;gap:6px;max-width:360px;margin:16px auto 4px}
+.fbox{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:center}
+.fbox b{display:block;font-size:14px;font-weight:600;line-height:1.5}
+.fbox span{display:block;margin-top:2px;font-size:12.5px;line-height:1.6;color:var(--sub)}
+.fbox.ac{border-color:#81b4ad;background:#eef6f5}
+.farr{display:block;text-align:center;font-style:normal;font-size:14px;line-height:1;color:#81b4ad}
+.sub-fig{max-width:360px;margin:16px auto 4px}
+.sbar{display:flex;height:48px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.s-inv{flex:9;display:flex;align-items:center;justify-content:center;background:#eef6f5;font-size:13px;font-weight:600}
+.s-op{flex:1;background:#e8a598}
+.slab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:6px;font-size:12px;line-height:1.5;color:var(--sub)}
+.slab b{flex:none;text-align:right;color:#c0705f;font-weight:600}
+.srow{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+.srow b{display:block;font-size:14px;font-weight:600;line-height:1.5}
+.srow span{display:block;font-size:12.5px;line-height:1.6;color:var(--sub)}
+.sd{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}
+.sd.ok{background:#81b4ad}.sd.ng{background:#e8a598}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;margin:16px auto 12px}
+.nitem{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.nitem svg{width:30px;height:30px;color:#81b4ad;display:block;margin:0 auto 6px}
+.nitem b{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
+.nitem span{display:block;margin-top:2px;font-size:12px;line-height:1.6;color:var(--sub)}
+.go-down{display:flex;flex-direction:column;align-items:center;gap:6px;margin:22px auto 4px;font-size:13px;font-weight:600;color:#5f9a92}
+.go-down i{width:14px;height:14px;border-right:2.5px solid #81b4ad;border-bottom:2.5px solid #81b4ad;transform:rotate(45deg);animation:goDown 1.4s ease-in-out infinite}
+@keyframes goDown{0%,100%{transform:translateY(-3px) rotate(45deg)}50%{transform:translateY(5px) rotate(45deg)}}
+.go-btn{box-shadow:0 0 0 6px rgba(129,180,173,.28);animation:goPulse 2.2s ease-in-out infinite}
+@keyframes goPulse{0%,100%{box-shadow:0 0 0 0 rgba(129,180,173,.45)}60%{box-shadow:0 0 0 12px rgba(129,180,173,0)}}
+@media (prefers-reduced-motion:reduce){.go-down i,.go-btn{animation:none}}
 .faq details{border-bottom:1px solid var(--line);padding:18px 4px}
 .faq summary{cursor:pointer;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
@@ -326,13 +355,13 @@ footer a{color:var(--ink)}
 <header class="hero in" id="top">
   <span class="pill pr"><i>PR</i>このページはアフィリエイト広告を含みます</span>
   <div class="avatar idle" id="heroAvatar" role="button" tabindex="0" aria-label="めんだこさんを跳ねさせる"></div>
-  <h1>11万円で、<br>約2万円の想定。<span data-campaign hidden><br>登録だけで3,000円。</span></h1>
-  <p class="lead">トーチーズの次の募集「No.75」と、<br>いま開催中のキャンペーンの話だよ。</p>
+  <h1>11万円の投資で、<br>約2万円の配当。<span data-campaign hidden><br>登録だけで3,000円。</span></h1>
+  <p class="h1-note">※ここでの配当は、ファンドの分配金のこと。<br>予定どおり運用できた場合の金額で、<br>元本保証はないよ。</p>
   <div class="ans">
     <div class="y">
-      <small>① No.75に11万円なら<br>（12か月の予定）</small>
+      <small>① No.75に11万円投資した場合<br>（12か月の予定）</small>
       <div class="num">19,259<em>円</em></div>
-      <p>税金を引いた後で、約2万円の想定。<br>引く前は24,200円だよ。</p>
+      <p>税金を引いた後で、約2万円の予定。<br>引く前は24,200円だよ。</p>
       <span class="tag">募集 12月2日 12:00〜・先着順</span>
       <a href="#simulation">試算をくわしく見る ↓</a>
     </div>
@@ -344,7 +373,7 @@ footer a{color:var(--ink)}
       <a href="#campaign">条件をくわしく見る ↓</a>
     </div>
   </div>
-  <p class="risk-line">元本保証はなくて、<br>想定利回りは約束じゃないよ。<br><a href="#risk">先に注意点を見る</a></p>
+  <p class="risk-line">元本保証はなくて、<br>予定どおりにいかないこともあるよ。<br><a href="#risk">先に注意点を見る</a></p>
   <div class="ctas">
     <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-fv">公式サイトで無料登録する</a>
     <a class="btn ghost" href="#steps">登録のしかたを見る</a>
@@ -356,7 +385,7 @@ footer a{color:var(--ink)}
 <section class="sec in" id="simulation">
   <div class="sec-head">
     <span class="eyebrow">Simulation</span>
-    <h2>次の募集、No.75に<br>11万円なら？</h2>
+    <h2>No.75ファンドに<br>11万円投資すると…</h2>
     <p>2026年12月2日から募集が始まる<br>ファンドの条件で試算したよ。</p>
   </div>
   <figure class="banner">
@@ -368,7 +397,7 @@ footer a{color:var(--ink)}
   </figure>
   <div class="about">
     <div class="stat yellow">
-      <small>11万円・12か月（予定）の<br>想定の利益</small>
+      <small>11万円・12か月の<br>予定の利益</small>
       <div class="num">19,259<em>円</em></div>
       <span class="arrow">税金を引いた後。<br>税金を引く前は24,200円</span>
     </div>
@@ -379,7 +408,7 @@ footer a{color:var(--ink)}
         <div class="row"><i class="dot"></i><div><b>運用 12か月（予定）</b><span>2026年12月18日〜2027年12月17日</span></div></div>
         <div class="row"><i class="dot"></i><div><b>最低10万円・先着順</b><span>1口1万円・10口から</span></div></div>
       </div>
-      <p>11万円 × 年22% ＝ 24,200円。<br>ここから税金20.42%が<br>先に引かれて、19,259円の想定だよ。</p>
+      <p>11万円 × 年22% ＝ 24,200円。<br>ここから税金20.42%が<br>先に引かれて、19,259円の予定だよ。</p>
     </div>
   </div>
   <div class="steps3">
@@ -388,8 +417,25 @@ footer a{color:var(--ink)}
     <div class="step"><b>3</b><h3>運用・払い戻し</h3><p>運用は12月18日から<br>12か月の予定。<br>払い戻し期日は<br>2027年12月31日</p></div>
   </div>
   <div class="faq">
-    <details><summary>このファンドのしくみは？</summary><p>データセンター用の土地を買って、<br>売ったときの利益を分ける<br>しくみだよ（キャピタル型）。<br>公式サイトによると、<br>売却先の会社とは<br>売買契約をむすんでいるよ。</p></details>
-    <details><summary>損をしたときは？</summary><p>運営会社が全体の約10%を<br>先に出していて（劣後出資）、<br>損が出たときは、<br>まずその分から負担するしくみ。<br>それを超える損が出ると、<br>投資した人の元本も減るよ。</p></details>
+    <details><summary>このファンドのしくみは？</summary><p>データセンター用の土地を買って、<br>売ったときの利益を分ける<br>しくみだよ（キャピタル型）。<br>公式サイトによると、<br>売却先の会社とは<br>売買契約をむすんでいるよ。</p>
+      <div class="flow" role="img" aria-label="しくみの図：みんなで出資し、トーチーズが土地を買い、売買契約をむすんだ会社に売って、売った利益をみんなで分ける">
+        <div class="fbox"><b>① みんなでお金を出す</b><span>1口1万円から</span></div>
+        <i class="farr" aria-hidden="true">↓</i>
+        <div class="fbox"><b>② トーチーズが土地を買う</b><span>新潟県村上市の<br>データセンター用の土地</span></div>
+        <i class="farr" aria-hidden="true">↓</i>
+        <div class="fbox ac"><b>③ 決まっている会社に売る</b><span>売買契約は、もうむすんでいる</span></div>
+        <i class="farr" aria-hidden="true">↓</i>
+        <div class="fbox"><b>④ 売った利益をみんなで分ける</b><span>11万円なら、税金を引いて<br>19,259円の予定</span></div>
+      </div>
+    </details>
+    <details><summary>損をしたときは？</summary><p>運営会社が全体の約10%を<br>先に出していて（劣後出資）、<br>損が出たときは、<br>まずその分から負担するしくみ。<br>それを超える損が出ると、<br>投資した人の元本も減るよ。</p>
+      <div class="sub-fig" role="img" aria-label="損をしたときの図：出資全体のうち約90%がみんな、約10%が運営。損が出ると運営の10%から先に減り、10%を超えるとみんなの元本も減る">
+        <div class="sbar"><span class="s-inv">みんなの出資　約90%</span><span class="s-op"></span></div>
+        <div class="slab"><span>損は、右はしの<br>運営の分から先に減る</span><b>運営<br>約10%</b></div>
+        <div class="srow"><i class="sd ok"></i><div><b>損が全体の約10%まで</b><span>運営の出資分が負担する</span></div></div>
+        <div class="srow"><i class="sd ng"></i><div><b>損が全体の約10%をこえる</b><span>みんなの元本も減る</span></div></div>
+      </div>
+    </details>
   </div>
   <p class="note" style="text-align:center;margin-top:16px">2026年11月29日に公式サイトで確認。<br>あくまで試算で、<br>利益も元本も約束されていないよ。<br>想定より少なくなることや、<br>戻るのが遅れることもあるよ。</p>
   <div class="ctas-c">
@@ -496,7 +542,7 @@ footer a{color:var(--ink)}
     <span class="eyebrow">How to start</span>
     <h2>登録から<br>投資するまで</h2>
     <p>会員登録だけでは、<br>投資したことにはならないよ。</p>
-    <div class="hint"><b>No.75は先着順</b>本人確認の審査には、<br>1〜2営業日ほどかかるよ。<br>12月2日 12:00の募集開始までに、<br>登録を終えておくと安心だよ。</div>
+    <div class="hint"><b>No.75は先着順</b>本人確認の審査には、<br>1〜2営業日ほどかかるよ。<br>12月2日 12:00の募集開始までに、<br>登録を終えておいてね。</div>
   </div>
   <div class="steps3">
     <div class="step"><div class="m-peek" data-m="pink" data-face="happy"></div><b>1</b><h3>無料会員登録</h3><p>メールで登録して、<br>名前や口座を入力する</p></div>
@@ -504,9 +550,16 @@ footer a{color:var(--ink)}
     <div class="step"><b>3</b><h3>申し込み・入金</h3><p>条件とリスクを読んで申し込み。<br>決まったら、期限までに振り込む。<br>先着や抽選で<br>投資できないこともあるよ</p></div>
   </div>
   <div class="faq">
-    <details><summary>用意するものは？</summary><p>スマホ、<br>免許証かマイナンバーカード、<br>自分名義の口座<br>（通帳かキャッシュカード）、<br>メールアドレスだよ。<br>本人確認は、途中でページを離れると<br>最初からやり直しになるから、<br>時間のあるときにやってね。</p></details>
+    <details><summary>用意するものは？</summary>
+      <div class="need" role="img" aria-label="用意するもの4つ：スマホ、免許証かマイナンバーカード、自分名義の口座、メールアドレス">
+        <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><b>スマホ</b><span>書類と顔を撮影する</span></div>
+        <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M14 10h4.5M14 13.5h3"/></svg><b>本人確認書類</b><span>免許証か<br>マイナンバーカード</span></div>
+        <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg><b>自分名義の口座</b><span>通帳か<br>キャッシュカード</span></div>
+        <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><b>メールアドレス</b><span>登録の連絡が届く</span></div>
+      </div>
+      <p>本人確認は、途中でページを離れると<br>最初からやり直しになるから、<br>時間のあるときにやってね。</p></details>
     <details><summary>実際の登録画面で見る<br>（10ステップ）</summary>
-      <div class="shots"><p>自分が登録したとき（2026年2月）の<br>画面だよ。今は少し変わっているかも。</p>
+      <div class="shots"><p>自分が登録したとき（2026年2月）の<br>画面だよ。今は少し変わっているところもあるよ。</p>
       <div class="picks two" style="margin-top:14px">
         <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/00-top.jpg" alt="TORCHES公式サイトの最初の画面。「まずは無料で会員登録」のボタン（写真の部分は省略）" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">01</span><h3>公式サイトを開く</h3><p>「まずは無料で会員登録」を押す。<br>この画面だけ2026年11月のもの。</p></div></div>
         <div class="pick"><div class="panel pink phone"><div class="phonef"><img src="/assets/steps/01-signup.jpg" alt="会員登録の画面" width="480" height="853" loading="lazy"></div></div><div class="pbody"><span class="worry">02</span><h3>メールで会員登録</h3><p>メールアドレスとパスワードを入れて、<br>「登録する」を押す。<br>パスワードは半角8〜32文字で、<br>数字・大文字・小文字を入れる。</p></div></div>
@@ -639,13 +692,16 @@ footer a{color:var(--ink)}
 
 <section class="end in" id="last">
   <div class="avatar idle" id="endAvatar" role="button" tabindex="0" aria-label="めんだこさんを跳ねさせる"></div>
-  <h2>No.75の募集は<br>12月2日 12:00から。<br>登録は早めにね。</h2>
-  <p>会員登録は無料。<br>わからないことは、<br>InstagramのDMで聞いてね。</p>
+  <h2>No.75の募集は<br>12月2日 12:00から。<br>いますぐ登録してね。</h2>
+  <div class="go-down" aria-hidden="true"><span>登録はここから・無料</span><i></i></div>
   <div class="ctas">
-    <a class="btn dark two" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-bottom">公式サイトで無料登録する</a>
-    <a class="btn ghost" href="https://www.instagram.com/hikaru_money__/" target="_blank" rel="noopener">Instagramで質問する</a>
+    <a class="btn dark two go-btn" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-bottom">公式サイトで無料登録する</a>
   </div>
   <p class="note">PR｜TORCHES公式サイトに移動するよ</p>
+  <p style="margin-top:28px">わからないことは、<br>InstagramのDMで聞いてね。</p>
+  <div class="ctas">
+    <a class="btn ghost" href="https://www.instagram.com/hikaru_money__/" target="_blank" rel="noopener">Instagramで質問する</a>
+  </div>
 </section>
 
 <div class="sticky" id="sticky"><span>PR｜TORCHES<br>公式サイトへ</span><a class="btn dark" href="https://stair-s.com/link.php?i=pi7ksr2surwb&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="torches-sticky">無料登録する</a></div>
