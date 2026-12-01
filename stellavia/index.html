@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f8f7">
+<title>STELLAVIA（ステラヴィア）紹介｜HIKARU NOTE</title>
+<meta name="description" content="ホテルに投資する不動産クラウドファンディング、STELLAVIA（ステラヴィア）の特徴・宿主マイル・リスク・始め方をまとめた紹介ページ。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="STELLAVIA（ステラヴィア）紹介｜HIKARU NOTE">
+<meta property="og:description" content="配当に加えて、ホテルに泊まれる宿主マイルがたまる不動産クラウドファンディング。特徴・リスク・始め方をまとめたよ。">
+<meta property="og:url" content="https://hikaru-168.github.io/stellavia/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+
+/* レイアウト：真ん中にアバター → 無料ツール3枚 → ひかるについて → めんだこさんの説明 → よくある質問 → 中央CTA。明るい単一テーマ */
+:root{
+  color-scheme:light;
+  --bg:#f8f8f7; --ink:#0d0d0d; --sub:#6e6e73; --line:#e5e5e3; --white:#ffffff;
+  --glass:rgba(244,244,242,.72);
+  --lav:#b8a4ee; --green:#74c95a; --yellow:#ffc94a; --teal:#2ec4a6; --mint:#6fd39a; --coral:#ff8a65;
+  --jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --en:"Inter","Zen Kaku Gothic New",system-ui,sans-serif;
+  --r-xl:40px; --r-lg:24px;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--jp);font-size:15px;line-height:1.8;letter-spacing:.02em;word-break:auto-phrase;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:99px;font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#2b2b2b}
+.btn.ghost{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.room:focus-visible,.chip:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ナビ：上では素のバー、スクロールすると浮いたガラスの帯に */
+.nav{position:fixed;z-index:20;left:0;right:0;top:calc(10px + env(safe-area-inset-top,0px));display:flex;justify-content:center;pointer-events:none;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.nav-in{pointer-events:auto;width:100%;max-width:1080px;display:flex;align-items:center;gap:20px;padding:8px 8px 8px 18px;border-radius:99px;transition:max-width .5s cubic-bezier(.2,.7,.2,1),background .4s,box-shadow .4s}
+.nav.float .nav-in{max-width:780px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.logo svg{width:26px;height:auto}
+.nav-links{display:flex;gap:22px;margin:0 auto;font-size:13.5px}
+.nav-links a{text-decoration:none;color:var(--ink);opacity:.8}
+.nav-links a:hover{opacity:1}
+.nav .btn{height:38px;padding:0 16px;font-size:13px}
+@media (max-width:720px){.nav-links{display:none}.nav-in{justify-content:space-between}}
+
+/* ヒーロー */
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 120px);padding-bottom:24px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;padding:6px 8px 6px 14px;border-radius:99px;background:var(--white);border:1px solid var(--line);text-decoration:none}
+.pill i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg);font-family:var(--en);font-size:11px}
+.avatar{width:120px;margin:0 auto 18px;cursor:pointer}
+.avatar svg{display:block;width:100%;height:auto}
+.hero h1{font-size:clamp(34px,6.4vw,64px);line-height:1.22}
+.hero .lead{margin:18px auto 0;max-width:30em;font-size:clamp(17px,2.2vw,22px);line-height:1.6;color:var(--sub)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+
+/* 大きいカラーパネル＋中に白いアプリ画面 */
+.stage{margin-top:56px;border-radius:var(--r-xl);padding:clamp(18px,5vw,56px);background:radial-gradient(120% 90% at 20% 0%,#efe9ff 0%,#cdbcf6 45%,#a993ea 100%);transition:background .6s}
+.app{max-width:860px;margin:0 auto;background:var(--white);border-radius:var(--r-lg);box-shadow:0 30px 60px rgba(60,40,120,.18);display:grid;grid-template-columns:220px minmax(0,1fr);overflow:hidden;text-align:left}
+.side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dots3{display:flex;gap:6px;padding:4px 6px 12px}
+.dots3 i{width:10px;height:10px;border-radius:50%;background:#e2e2e0}
+.room{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;color:var(--ink);width:100%}
+.room svg{width:34px;height:auto;flex:none}
+.room b{display:block;font-weight:500;font-size:13.5px;line-height:1.4}
+.room span{display:block;font-size:11.5px;color:var(--sub);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room>div{min-width:0}
+.room[aria-pressed="true"]{background:#f1f1ef}
+.chat{display:flex;flex-direction:column;min-width:0;min-height:360px}
+.chat-h{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:500}
+.chat-h svg{width:20px;height:auto}
+.msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px}
+.when{text-align:center;font-family:var(--en);font-size:11px;color:var(--sub)}
+.msg{max-width:min(420px,88%);padding:10px 14px;border-radius:18px;font-size:13.5px;line-height:1.7;background:#f1f1ef;animation:msg .5s cubic-bezier(.2,.7,.2,1) both}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff}
+.msg:nth-child(3){animation-delay:.35s}.msg:nth-child(4){animation-delay:.7s}
+@keyframes msg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.composer{margin:0 14px 14px;height:44px;border-radius:99px;background:#f4f4f2;display:flex;align-items:center;gap:10px;padding:0 6px 0 16px;font-size:13px;color:var(--sub)}
+.composer i{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.composer i svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2}
+@media (max-width:720px){
+  .app{grid-template-columns:1fr}
+  .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  .dots3{display:none}
+  .room{flex-direction:column;gap:4px;width:auto;flex:1 0 auto;padding:8px 6px;text-align:center}
+  .side{gap:2px}
+  .room span{display:none}
+  .room b{font-size:11.5px;white-space:nowrap}
+  .chat{min-height:330px}
+}
+
+/* なかま（キャラが並ぶ帯） */
+.crew{padding-block:120px 40px}
+.crew-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.crew h2{font-size:clamp(30px,4.6vw,48px);line-height:1.25}
+.crew-head p{font-size:16px;color:var(--ink);line-height:1.9}
+.crew-head p+p{margin-top:12px}
+.lineup{display:flex;flex-wrap:wrap;gap:clamp(10px,2.4vw,28px);align-items:flex-end;margin-top:56px}
+.mate{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;cursor:pointer;color:var(--ink)}
+.mate svg{display:block;height:auto;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mate:hover svg{transform:translateY(-8px) rotate(-3deg)}
+.mate span{font-size:12px;color:var(--sub)}
+@media (max-width:720px){.crew-head{grid-template-columns:1fr}.crew{padding-block:88px 32px}}
+
+/* 機能カード（左右交互） */
+.feats{display:flex;flex-direction:column;gap:28px;padding-block:60px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;align-items:center}
+.feat.rev{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.feat.rev .ftext{order:2}
+.ftext h3{font-size:clamp(22px,2.6vw,28px);line-height:1.4}
+.ftext p{margin-top:12px;color:var(--sub);font-size:14.5px;line-height:1.9}
+.ftext .btn{margin-top:20px}
+.panel{position:relative;border-radius:var(--r-xl);min-height:340px;padding:40px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.panel.coral{background:radial-gradient(110% 100% at 0% 0%,#ffd9cc 0%,#ffa486 50%,#ff8159 100%)}
+.panel.green{background:radial-gradient(110% 100% at 100% 0%,#e3f6da 0%,#a8e08f 50%,#6fc455 100%)}
+.panel.yellow{background:radial-gradient(110% 100% at 0% 100%,#fff4cf 0%,#ffdb7a 55%,#ffc43a 100%)}
+.card{width:min(360px,100%);background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.card small{display:block;font-size:11.5px;color:var(--sub);padding:2px 6px 8px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:14px}
+.row+.row{margin-top:2px}
+.row.on{background:rgba(0,0,0,.04)}
+.ck{width:20px;height:20px;border-radius:50%;border:1.5px solid #cfcfcd;flex:none;display:grid;place-items:center}
+.ck.done{background:#4a7d76;border-color:#4a7d76}
+.ck.done::after{content:"";width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row b{font-weight:500;font-size:13.5px;line-height:1.45;display:block}
+.row span{font-size:11.5px;color:var(--sub);display:block}
+.big{font-family:var(--en);font-weight:600;font-size:34px;letter-spacing:-.02em;line-height:1.1;padding:4px 6px}
+.big em{font-style:normal;font-size:15px;font-family:var(--jp);font-weight:500;margin-left:4px}
+.bar{height:8px;border-radius:99px;background:rgba(0,0,0,.07);margin:12px 6px 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:68%;border-radius:99px;background:#4fae3a}
+.float-m{position:absolute;width:76px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.12));animation:bob 4s ease-in-out infinite}
+.float-m svg{display:block;width:100%;height:auto}
+.cursor{position:absolute;width:26px;height:26px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.reel{display:flex;gap:12px}
+.reel div{width:96px;aspect-ratio:9/16;border-radius:16px;background:rgba(255,255,255,.85);box-shadow:0 12px 30px rgba(0,0,0,.08);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:11px;line-height:1.5;font-weight:500}
+.reel div:nth-child(2){transform:translateY(-14px)}
+@media (max-width:820px){.feat,.feat.rev{grid-template-columns:1fr;gap:18px}.feat.rev .ftext{order:0}.panel{min-height:280px;padding-top:76px}.float-m{width:56px;top:12px!important;bottom:auto!important;left:auto!important;right:18px!important}}
+@media (max-width:520px){.pill .wide{display:none}}
+
+/* 最後の呼びかけ */
+.end{text-align:center;padding-block:100px 120px}
+.end .avatar{margin-top:0}
+.end h2{font-size:clamp(28px,4.4vw,44px);line-height:1.3}
+.end p{margin-top:14px;color:var(--sub)}
+.end .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:12px;color:var(--sub)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.note{font-size:11.5px;color:var(--sub);margin-top:6px}
+
+.mochi .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.hop .body{transform-box:fill-box;transform-origin:50% 100%;animation:hop .55s ease-out}
+@keyframes hop{0%,100%{transform:none}25%{transform:scale(1.08,.9)}55%{transform:translateY(-16%) scale(.96,1.05)}}
+.idle{animation:bob 4.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.mochi .eyes,.idle,.float-m,.msg,.hop .body{animation:none!important}.nav-in{transition:none}}
+
+/* お悩みから選ぶ：3枚のカード */
+.sec{padding-block:96px 24px}
+.sec-head{text-align:center;max-width:36em;margin:0 auto}
+.sec-head h2{font-size:clamp(28px,4.2vw,44px);line-height:1.3}
+.sec-head p{margin-top:12px;color:var(--sub);font-size:15px}
+.eyebrow{display:block;font-family:var(--en);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:10px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.pick{display:flex;flex-direction:column;background:var(--white);border-radius:32px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.pick:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.pick:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pick .panel{border-radius:0;min-height:210px;padding:28px 22px}
+.pick .card{width:100%;padding:12px}
+.pick .row{padding:7px 6px}
+.pick .float-m{width:58px}
+.pbody{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.worry{font-size:13px;color:var(--sub)}
+.pbody h3{font-size:20px;line-height:1.45}
+.pbody p{font-size:13.5px;color:var(--sub);line-height:1.8}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.meta span{font-size:11.5px;padding:3px 10px;border-radius:99px;background:#f1f1ef;color:var(--ink)}
+.go{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.go i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--en);font-size:13px;transition:transform .3s}
+.pick:hover .go i{transform:translateX(4px)}
+@media (max-width:900px){.picks{grid-template-columns:1fr}.pick .panel{min-height:190px;padding-top:28px}.pick .float-m{top:12px!important;right:16px!important}}
+
+/* 3ステップ（今は未使用） */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;counter-reset:s}
+.step{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:26px 24px}
+.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--en);font-weight:600;font-size:14px}
+.step h3{font-size:17px;line-height:1.5;margin-top:14px}
+.step p{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.8}
+@media (max-width:900px){.steps3{grid-template-columns:1fr}}
+
+/* ひかるについて */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:44px;align-items:stretch}
+.stat{border-radius:var(--r-xl);padding:36px;background:radial-gradient(120% 100% at 0% 0%,#efe9ff 0%,#cdbcf6 50%,#a993ea 100%);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.stat small{font-size:13px}
+.stat .num{font-family:var(--en);font-weight:600;font-size:clamp(40px,6vw,64px);letter-spacing:-.03em;line-height:1.05}
+.stat .num em{font-style:normal;font-family:var(--jp);font-size:.4em;font-weight:500;margin-left:4px;letter-spacing:0}
+.stat .arrow{font-size:13px;opacity:.7}
+.about-text{background:var(--white);border:1px solid var(--line);border-radius:var(--r-xl);padding:36px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.about-text h3{font-size:22px;line-height:1.5}
+.about-text p{font-size:14.5px;color:var(--sub);line-height:1.9}
+@media (max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.stat,.about-text{padding:24px}}
+
+/* 案内役 */
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 48px;align-items:center;margin-top:8px}
+.guide h2{font-size:clamp(26px,3.6vw,38px);line-height:1.35}
+.guide p{font-size:14.5px;color:var(--sub);line-height:1.9;margin-top:12px}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.mate{flex-direction:row;gap:10px;justify-content:flex-start;text-align:left}
+.mate svg{width:52px!important;flex:none}
+.mate span{font-size:12.5px;color:var(--ink);line-height:1.45}
+.mate span small{display:block;color:var(--sub);font-size:11px}
+@media (max-width:820px){.guide{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* よくある質問 */
+.faq{max-width:720px;margin:36px auto 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 4px}
+.faq summary{cursor:pointer;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--en);font-size:20px;line-height:1;color:var(--sub);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:10px;color:var(--sub);font-size:14px;line-height:1.9}
+
+.panel.blue{background:radial-gradient(110% 100% at 100% 100%,#e2f0fe 0%,#a7d0f8 55%,#5aa9f0 100%)}
+.stage-bar{display:grid;grid-template-columns:3.6em minmax(0,1fr);align-items:center;gap:8px;padding:3px 6px;font-size:11.5px;color:var(--sub)}
+.stage-bar i{display:block;height:8px;border-radius:99px;background:#5aa9f0}
+.ig{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:10px 12px 10px 10px;border:1px solid var(--line);border-radius:99px;align-self:flex-start;max-width:100%}
+.ig img{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover}
+.ig span{min-width:0;flex:1 0 auto;line-height:1.35}
+@media (max-width:400px){.ig span{flex:1 1 auto}}
+.ig b{display:block;font-size:14px;font-weight:700}
+.ig small{display:block;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+.ig i{font-style:normal;display:inline-flex;align-items:center;gap:6px;margin-left:8px;height:34px;padding:0 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:500;white-space:nowrap}
+.ig i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ig:hover i{background:#2b2b2b}
+@media (max-width:400px){.ig i{padding:0 10px}.ig i svg{display:none}}
+
+/* ===== このページで足したのは、トップの部品の色ちがい・置き方だけ ===== */
+body{margin:0}
+[hidden]{display:none!important}
+.pill.pr{margin-bottom:12px;color:var(--sub)}
+.pill.pr i{width:auto;padding:0 8px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;letter-spacing:.06em}
+.pill.cp{margin-bottom:22px;color:var(--ink)}
+.pill.cp i{background:#fde7f2;color:#d4609a}
+.hero .eyebrow{margin-bottom:12px}
+.hero h1 em{font-style:normal;color:#8a6fd6}
+.hero .lead b{color:var(--ink);font-weight:500}
+.hero .note{margin-top:14px;text-align:center}
+.hero .note a{color:var(--ink)}
+.banner-ph{margin:36px auto 0;max-width:860px;aspect-ratio:2/1;border-radius:var(--r-xl);background:radial-gradient(120% 90% at 20% 0%,#efe9ff 0%,#cdbcf6 45%,#a993ea 100%);display:grid;place-items:center;color:rgba(13,13,13,.55);font-size:13px}
+.btn.pending{background:#e9e9e7;color:var(--sub);cursor:default;border-color:transparent}
+.btn.pending:active{transform:none}
+.btn.two{height:auto;min-height:44px;padding:9px 22px;line-height:1.5;text-align:center;justify-content:center}
+.ctas-c{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.c-note{text-align:center;margin-top:10px}
+.panel.lav{background:radial-gradient(110% 100% at 0% 0%,#efe9ff 0%,#cdbcf6 50%,#a993ea 100%)}
+.panel.pink{background:radial-gradient(110% 100% at 100% 0%,#fde7f2 0%,#f8b9d8 52%,#f48fc0 100%)}
+.stat.yellow{background:radial-gradient(120% 100% at 0% 0%,#fff7dc 0%,#ffe08c 50%,#ffc94a 100%)}
+.stat.mint{background:radial-gradient(120% 100% at 0% 0%,#e6f8ee 0%,#b5e9cb 50%,#6fd39a 100%)}
+/* 目次 */
+.toc{max-width:520px;margin:36px auto 0}
+.toc .card{width:100%;padding:10px}
+.toc a.row{text-decoration:none;color:var(--ink)}
+.toc .row .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--en);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none}
+.toc .row .ar{margin-left:auto;color:var(--sub);font-family:var(--en)}
+.toc .row em{font-style:normal;margin-left:8px;font-size:11px;padding:2px 8px;border-radius:99px;background:#fde7f2;color:#d4609a}
+/* 3つの理由：文章→図の順。図はカラーパネルの中の白いカード */
+.reason+.reason{margin-top:24px}
+.about .panel{border-radius:var(--r-xl);min-height:0;padding:56px clamp(16px,4vw,40px) 36px}
+.about .panel .card{width:min(420px,100%)}
+.rnum{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--en);font-weight:600;font-size:14px}
+.card .cnote{font-size:11.5px;line-height:1.7;color:var(--sub);padding:10px 6px 2px;text-align:center}
+.card .cnote b{color:var(--ink);font-weight:500}
+.card .row span{line-height:1.6}
+/* 優先劣後の棒 */
+.pp-legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:0 6px 8px;font-size:11px;color:var(--sub)}
+.pp-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.pp-row{padding:8px 6px}
+.pp-h{font-size:12.5px;font-weight:500;margin-bottom:6px}
+.split-bar{display:flex;height:30px;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.05)}
+.split-bar span{display:grid;place-items:center;font-family:var(--en);font-size:11.5px;font-weight:600;white-space:nowrap}
+.s-inv{background:#5aa9f0;color:#fff}
+.s-sub{background:#ffc94a;color:var(--ink)}
+.s-loss{background:repeating-linear-gradient(45deg,#ffd9cc 0 5px,#ffb59c 5px 10px);color:#b4442a}
+.pp-k{font-size:11.5px;color:var(--sub);margin-top:6px;line-height:1.7}
+.pp-k b{color:var(--ink);font-weight:500}
+.em-terra{color:#d4573a!important}
+/* シミュレーション */
+.fund{text-align:center;margin-top:36px}
+.fund .tag{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:99px;background:#f1f1ef;margin-bottom:8px}
+.fund b{display:block;font-size:17px;font-weight:500;line-height:1.5}
+.fund .note{margin-top:8px;font-size:12.5px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:22px auto 0}
+.trio div{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 8px;text-align:center;font-size:11.5px;color:var(--sub);line-height:1.5}
+.trio b{display:block;margin-top:6px;font-family:var(--en);font-weight:600;font-size:28px;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.trio b small{font-family:var(--jp);font-size:12px;font-weight:500;margin-left:2px}
+.words{max-width:560px;margin:14px auto 0;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 18px;font-size:13px}
+.words dt{font-weight:500}
+.words dd{margin:2px 0 0;color:var(--sub);line-height:1.8}
+.calc-if{text-align:center;margin-top:28px;font-size:14px;color:var(--sub)}
+.calc-if b{color:var(--ink);font-weight:500}
+.calc{max-width:420px;margin:16px auto 0;display:flex;flex-direction:column;align-items:stretch}
+.calc .cc{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;text-align:center;font-size:12.5px;color:var(--sub)}
+.calc .cc b{display:block;margin-top:4px;font-family:var(--en);font-weight:600;font-size:34px;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.calc .cc b small{font-family:var(--jp);font-size:14px;font-weight:500;margin-left:2px}
+.calc .cc .f{display:block;margin-top:6px;font-size:11.5px;line-height:1.7}
+.calc .cc.goal{border:0;background:radial-gradient(120% 100% at 0% 0%,#fff7dc 0%,#ffe08c 50%,#ffc94a 100%);color:var(--ink)}
+.calc .down{text-align:center;font-size:12px;color:var(--sub);padding:10px 0;line-height:1.6}
+.calc .down::before{content:"↓";display:block;font-family:var(--en);color:var(--ink)}
+.mid{max-width:420px;margin:24px auto 0;border-radius:var(--r-lg);padding:20px 18px;text-align:center;font-size:14px;line-height:1.8;background:radial-gradient(120% 100% at 0% 0%,#efe9ff 0%,#dccff9 60%,#cdbcf6 100%)}
+.mid b{font-weight:700}
+.c-text{text-align:center;margin-top:14px;font-size:12.5px;color:var(--sub);line-height:1.8}
+.caution{max-width:420px;margin:18px auto 0;border-radius:var(--r-lg);padding:16px 18px;text-align:center;font-size:13px;line-height:1.8;background:#fff1ec;color:#b4442a}
+.recap{text-align:center;margin-top:22px;font-size:14.5px;line-height:1.9}
+/* しくみ：4つの流れ */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.flow .step{padding:22px 20px}
+.flow .step p{color:var(--ink);font-size:14px;margin-top:12px}
+.flow .step.goal{border:0;background:radial-gradient(120% 100% at 0% 0%,#e6f8ee 0%,#b5e9cb 50%,#6fd39a 100%)}
+.flow .step.goal b{background:#fff;color:var(--ink)}
+@media (max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+.risk-box{max-width:720px;margin:28px auto 0;background:var(--white);border:1px solid var(--line);border-radius:var(--r-xl);padding:20px}
+.risk-box .rows{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+@media (max-width:620px){.risk-box .rows{grid-template-columns:1fr}}
+.row .dot{width:8px;height:8px;border-radius:50%;background:#cfcfcd;flex:none}
+.row .dot.warn{background:var(--coral)}
+.c-sub{text-align:center;margin-top:22px;font-size:14.5px;line-height:1.9}
+.c-sub b{font-weight:700}
+.c-small{text-align:center;margin-top:14px;font-size:12.5px;color:var(--sub);line-height:1.8}
+.c-small.warn{max-width:420px;margin:18px auto 0;border-radius:var(--r-lg);padding:14px 16px;background:#fff1ec;color:#b4442a}
+/* 表（ランク・ホテル・運営会社・キャンペーン） */
+.facts-t{text-align:center;margin-top:44px;font-size:16px;font-weight:500;line-height:1.6}
+.facts-t small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:2px}
+.facts{width:100%;max-width:560px;margin:14px auto 0;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;font-size:13.5px}
+.facts th,.facts td{padding:14px 16px;text-align:left;vertical-align:top;line-height:1.6}
+.facts tr+tr th,.facts tr+tr td{border-top:1px solid var(--line)}
+.facts th{width:42%;font-weight:500;background:#fafaf9}
+.facts td small{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
+.facts td b.em{display:block;margin-top:4px;font-weight:700;color:#8a6fd6}
+.facts.narrow th{width:24%}
+.facts.narrow th,.facts.narrow td{padding:13px 12px}
+.cp-notes{max-width:560px;margin:14px auto 0;padding:0;list-style:none;display:grid;gap:8px}
+.cp-notes li{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:13px;line-height:1.7;display:flex;gap:10px;align-items:flex-start}
+.cp-notes li::before{content:"";width:7px;height:7px;margin-top:8px;border-radius:50%;background:var(--coral);flex:none}
+.faq .more-in .facts-t{margin-top:14px}
+.faq .more-in .caution{margin-top:14px}
+/* はじめ方 */
+.steps4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.steps4{grid-template-columns:1fr}}
+.steps3 .step{position:relative}
+.step.on{border:0;background:radial-gradient(120% 100% at 0% 0%,#fde7f2 0%,#f8c8df 60%,#f4a9cd 100%)}
+.step .m-peek{position:absolute;right:20px;top:-22px;width:52px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.1));animation:bob 4.4s ease-in-out infinite}
+.step .m-peek svg{display:block;width:100%;height:auto}
+.keys{max-width:720px;margin:24px auto 0;background:var(--white);border:1px solid var(--line);border-radius:var(--r-xl);padding:14px 16px}
+.keys .row b{font-weight:400}
+/* さいごに */
+.end .eyebrow{margin-bottom:8px}
+.end .ig{margin:22px auto 0;align-self:center}
+.end .note{margin-top:10px}
+.end .role{margin-top:30px;color:var(--ink)}
+.end .role .em{font-weight:700}
+.end .ctas.one{margin-top:14px}
+footer .in{flex-direction:column}
+footer a{color:var(--ink)}
+@media (max-width:400px){.ig{gap:10px}.ig small{font-size:11px}}
+/* ===== 図（文章のかわりに見せる） ===== */
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* FV：配当＋マイル */
+.eq{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px}
+.eq span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--white);border:1px solid var(--line);font-size:13.5px;font-weight:500}
+.eq span.mile{background:#efe9ff;border-color:transparent}
+.eq b{font-family:var(--en);font-weight:500;color:var(--sub)}
+/* 理由1：投資がふたつに分かれる */
+.fork{padding:2px 4px 0;text-align:center}
+.fork .top{display:inline-flex;align-items:center;gap:6px;padding:7px 18px;border-radius:99px;background:var(--ink);color:#fff;font-size:13px;font-weight:500}
+.fork svg.ln{display:block;width:100%;height:24px;stroke:#bdbdbb;stroke-width:1.5;fill:none}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fork .node{border-radius:16px;padding:12px 4px;background:#f4f4f2}
+.fork .node.mile{background:#efe9ff}
+.fork .node .ic{width:22px;height:22px;margin:0 auto 4px;display:block}
+.fork .node b{display:block;font-size:13.5px;font-weight:500}
+.fork .node em{display:block;font-style:normal;font-family:var(--en);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.35;margin-top:2px}
+.fork .node em small{font-family:var(--jp);font-size:11px;font-weight:500;padding:0;display:inline;color:var(--ink);margin-right:2px}
+.fork .node span{display:block;font-size:11px;color:var(--sub);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px 2px 2px}
+.tags span{font-size:11px;line-height:1.4;padding:4px 10px;border-radius:99px;background:#fff1ec;color:#b4442a}
+/* 理由2：お金の流れ（売上はでこぼこ、賃料は一定） */
+.mf{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#f4f4f2}
+.mf.on{background:#e2f0fe}
+.mf>div{flex:1;min-width:0}
+.mf b{display:block;font-size:13.5px;font-weight:500;line-height:1.45}
+.mf span{display:block;font-size:11px;color:var(--sub);line-height:1.5}
+.bars6{display:flex;align-items:flex-end;gap:3px;height:30px;flex:none}
+.bars6 i{width:7px;border-radius:2px;background:#5aa9f0}
+.bars6.up-down i{background:#ffb59c}
+.mf-ar{display:flex;align-items:center;gap:8px;padding:6px 0 6px 20px;font-size:11.5px;line-height:1.5}
+.mf-ar::before{content:"↓";font-family:var(--en);color:var(--sub);font-size:16px}
+/* 試算 */
+.conds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+.conds span{padding:6px 14px;border-radius:99px;background:var(--white);border:1px solid var(--line);font-size:12.5px}
+.conds-t{text-align:center;margin-top:8px;font-size:12.5px;color:var(--sub)}
+.miles{max-width:420px;margin:24px auto 0;border-radius:var(--r-lg);padding:18px 16px;background:radial-gradient(120% 100% at 0% 0%,#efe9ff 0%,#dccff9 60%,#cdbcf6 100%);text-align:center}
+.miles .mt{font-size:13px}
+.mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}
+.mgrid i{font-style:normal;background:rgba(255,255,255,.82);border-radius:10px;padding:6px 0;font-family:var(--en);font-size:11.5px;font-weight:600;line-height:1.3}
+.mgrid i small{display:block;font-family:var(--jp);font-size:9.5px;font-weight:400;color:var(--sub)}
+.miles .tot{font-size:13px}
+.miles .tot b{font-family:var(--en);font-size:28px;font-weight:600;margin:0 2px;letter-spacing:-.02em}
+.use2{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:22px auto 0}
+.use2 div{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 8px;text-align:center;font-size:12px;color:var(--sub);line-height:1.6}
+.use2 .ic{width:22px;height:22px;display:block;margin:0 auto 4px;color:var(--ink)}
+.use2 b{display:block;font-size:15px;color:var(--ink);font-weight:500}
+/* しくみ：毎月と、終わるとき */
+.lanes{max-width:560px;margin:22px auto 0;display:grid;gap:10px}
+.lane{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 16px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lane .lw{font-size:12px;color:var(--sub);width:100%;line-height:1.4}
+.chain{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
+.chain i{font-style:normal;padding:5px 12px;border-radius:99px;background:#f4f4f2}
+.chain i.g{background:#e6f8ee}
+.chain em{font-style:normal;font-family:var(--en);color:var(--sub)}
+.ri{width:32px;height:32px;border-radius:50%;background:#fff1ec;color:#d4573a;display:grid;place-items:center;flex:none}
+/* ランク：階段 */
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;max-width:560px;height:220px;margin:18px auto 0}
+.stairs .st{border-radius:16px 16px 8px 8px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.stairs .st b{font-family:var(--en);font-size:11px;font-weight:600}
+.stairs .st em{font-style:normal;font-family:var(--en);font-weight:600;font-size:14px;letter-spacing:-.02em}
+.stairs .st small{font-size:10.5px;color:rgba(13,13,13,.6)}
+.stairs-x{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:560px;margin:6px auto 0;text-align:center;font-family:var(--en);font-size:10.5px;color:var(--sub)}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:11.5px;color:var(--sub)}
+.ups{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px;margin:18px auto 0}
+.ups span{padding:6px 12px;border-radius:99px;background:#efe9ff;font-size:12.5px}
+.ups span::before{content:"↑ ";font-family:var(--en);color:#8a6fd6;font-weight:600}
+.ups-t{text-align:center;margin-top:22px;font-size:13px;font-weight:500}
+/* ホテル */
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:14px auto 0}
+.spots div{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 6px;text-align:center;font-size:11.5px;color:var(--sub);line-height:1.55}
+.spots .ic{width:22px;height:22px;display:block;margin:0 auto;color:#8a6fd6}
+.spots b{display:block;font-size:16px;color:var(--ink);font-weight:500;margin:2px 0 4px}
+/* 公式の案内画像（縦長） */
+.material{max-width:380px;margin:26px auto 0}
+.material img{display:block;width:100%;height:auto;border-radius:var(--r-xl);box-shadow:0 18px 40px rgba(40,10,80,.16)}
+.material figcaption{margin-top:10px;text-align:center;font-size:12px;color:var(--sub)}
+/* キャンペーン */
+.cp-flow{display:flex;align-items:stretch;justify-content:center;gap:6px;max-width:560px;margin:36px auto 0}
+.cp-flow .cpf{flex:1;max-width:150px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 6px;text-align:center;font-size:12.5px;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.cp-flow .cpf i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--en);font-size:11px;font-weight:600;display:grid;place-items:center}
+.cp-flow .cpf.goal{border:0;background:radial-gradient(120% 100% at 0% 0%,#fde7f2 0%,#f8c8df 60%,#f4a9cd 100%)}
+.cp-flow .cpf.goal b{font-family:var(--en);font-size:24px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.cp-flow>em{font-style:normal;align-self:center;font-family:var(--en);color:var(--sub)}
+.cp-meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.cp-meta span{font-size:12px;padding:5px 12px;border-radius:99px;background:var(--white);border:1px solid var(--line)}
+.cp-meta span.ok{background:#e6f8ee;border-color:transparent}
+.tiers{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 14px 10px;margin-top:12px}
+.tr{display:grid;grid-template-columns:4.6em minmax(0,1fr) 5.4em;align-items:center;gap:8px;padding:6px 0}
+.tr .amt{font-size:12px;color:var(--sub)}
+.tr .tb{height:14px;border-radius:99px;background:#f4f4f2;overflow:hidden}
+.tr .tb i{display:block;height:100%;min-width:8px;border-radius:99px;background:#f48fc0}
+.tr b{font-family:var(--en);font-size:14px;font-weight:600;text-align:right}
+.tiers .cnote{font-size:11.5px;line-height:1.7;color:var(--sub);padding:8px 0 2px;text-align:center}
+.tr b small{font-family:var(--jp);font-size:10px;font-weight:400;color:var(--sub);display:block;line-height:1.2}
+/* 1泊に必要なマイル（試算の下） */
+.tiers.stay{max-width:560px;margin:14px auto 0}
+.tiers.stay .tr{grid-template-columns:6.2em minmax(0,1fr) 5em}
+.tiers.stay .tr .amt{color:var(--ink);line-height:1.35}
+.tiers.stay .tr .amt small{display:block;font-size:10.5px;color:var(--sub)}
+.tiers.stay .tr .tb i{background:#a993ea}
+/* FAQ：手数料の表 */
+.mini{width:100%;margin-top:10px;border-collapse:collapse;font-size:13.5px}
+.mini th,.mini td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400;color:var(--sub)}
+.mini td{text-align:right;color:var(--ink);font-family:var(--en);font-weight:500}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-yen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5 12 12l3.5-4.5M12 12v5M9 12.5h6M9 15h6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15l-3-3M20 16H5l3 3"/></symbol>
+  <symbol id="i-bld" viewBox="0 0 24 24"><path d="M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 10h3a1 1 0 0 1 1 1v10M3 21h18M8.5 8h3M8.5 12h3M8.5 16h3"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+</svg>
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="/" id="logo" aria-label="トップページへ"></a>
+    <div class="nav-links"><a href="#reasons">3つの理由</a><a href="#simulation">試算</a><a href="#risk">注意点</a><a href="#campaign" data-campaign hidden>キャンペーン</a><a href="#steps">はじめ方</a></div>
+    <a class="btn ghost" href="https://www.instagram.com/hikaru_money__/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</nav>
+
+<!-- ファーストビュー -->
+<header class="hero in" id="top">
+  <span class="pill pr"><i>PR</i>このページはアフィリエイト広告を含みます</span><br>
+  <a class="pill cp" href="#campaign" data-campaign hidden><i>&#9679;</i>宿主マイルのプレゼントキャンペーン中</a>
+  <div class="avatar idle" id="heroAvatar" role="button" tabindex="0" aria-label="めんだこさんを跳ねさせる"></div>
+  <span class="eyebrow">STELLAVIA ／ 不動産クラウドファンディング</span>
+  <h1>投資のために<br><em>家族旅行</em>を<br>がまんしてない？</h1>
+  <p class="lead"><b>STELLAVIA（ステラヴィア）</b>は<br>ホテルに投資する<br>不動産クラウドファンディング</p>
+  <div class="eq" role="img" aria-label="配当に加えて、ホテルに泊まれる宿主マイルがたまる">
+    <span><svg class="ic"><use href="#i-yen"/></svg>配当</span><b>＋</b><span class="mile"><svg class="ic"><use href="#i-bed"/></svg>泊まれるマイル</span>
+  </div>
+
+  <div class="banner-ph">バナー（準備中）</div>
+
+  <div class="ctas">
+    <a class="btn dark two" href="https://stair-s.com/link.php?i=pijg4gb1uvt0&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="stellavia-fv">公式サイトで<br>詳細を確認する</a>
+    <a class="btn ghost" href="#risk">先に注意点も見ておく</a>
+  </div>
+  <p class="note">PR｜STELLAVIA公式サイトに移動します</p>
+  <p class="note">Instagramから開いた人は<br>右上の「︙」›「外部ブラウザで開く」がおすすめ</p>
+</header>
+
+<!-- 目次 -->
+<nav class="toc in" aria-label="このページの目次">
+  <span class="eyebrow" style="text-align:center">目次</span>
+  <div class="card">
+    <a class="row" href="#reasons"><i class="n">1</i><div><b>おすすめする3つの理由</b></div><i class="ar">→</i></a>
+    <a class="row" href="#simulation"><i class="n">2</i><div><b>10万円でいくら増える？</b></div><i class="ar">→</i></a>
+    <a class="row" href="#risk"><i class="n">3</i><div><b>しくみとリスク</b></div><i class="ar">→</i></a>
+    <a class="row" href="#record"><i class="n">4</i><div><b>宿主マイルと運営会社</b></div><i class="ar">→</i></a>
+    <a class="row" href="#campaign" data-campaign hidden><i class="n">5</i><div><b>登録で3,000マイル<em>開催中</em></b></div><i class="ar">→</i></a>
+    <a class="row" href="#steps"><i class="n" data-n></i><div><b>はじめ方</b></div><i class="ar">→</i></a>
+    <a class="row" href="#faq"><i class="n" data-n></i><div><b>よくある質問</b></div><i class="ar">→</i></a>
+  </div>
+</nav>
+
+<!-- おすすめする3つの理由 -->
+<section class="sec in" id="reasons">
+  <div class="sec-head">
+    <span class="eyebrow">おすすめの理由</span>
+    <h2>STELLAVIAを<br>おすすめする3つの理由</h2>
+  </div>
+
+  <div class="about reason">
+    <div class="about-text">
+      <i class="rnum">1</i>
+      <h3>配当とは別に<br>泊まれるマイルがたまる</h3>
+      <p>投資しているあいだ、<br>運用残高に応じて<br>「宿主マイル」が毎月たまるよ</p>
+    </div>
+    <div class="panel lav">
+      <div class="card">
+        <small>投資から、ふたつのリターン</small>
+        <div class="fork">
+          <span class="top">投資する</span>
+          <svg class="ln" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M100 0V10M50 10H150M50 10V24M150 10V24"/></svg>
+          <div class="two">
+            <div class="node"><svg class="ic"><use href="#i-yen"/></svg><b>配当</b><em><small>年</small>6〜10%</em><span>お金で受け取る<br>（想定・<br>ファンドごと）</span></div>
+            <div class="node mile"><svg class="ic"><use href="#i-bed"/></svg><b>宿主マイル</b><em><small>毎月</small>0.5〜0.6%</em><span>運用残高に応じて<br>ホテルの宿泊に使う</span></div>
+          </div>
+        </div>
+        <div class="tags"><span>現金にできない</span><span>有効期限あり</span><span>投資したホテルに泊まれるとは限らない</span></div>
+      </div>
+      <div class="float-m" style="right:16px;top:12px" data-m="lavender"></div>
+    </div>
+  </div>
+
+  <div class="about reason">
+    <div class="about-text">
+      <i class="rnum">2</i>
+      <h3>家賃がもとの配当を<br>毎月受け取れる</h3>
+      <p>ホテルを運営会社に貸して、<br>毎月決まった賃料を受け取る<br>しくみのファンドだよ</p>
+    </div>
+    <div class="panel blue">
+      <div class="card">
+        <small>お金の流れ（第1号ファンドの場合）</small>
+        <div class="mf"><div><b>ホテル運営会社</b><span>宿泊の売上は<br>月ごとに増減</span></div><span class="bars6 up-down" aria-hidden="true"><i style="height:18px"></i><i style="height:27px"></i><i style="height:11px"></i><i style="height:22px"></i><i style="height:30px"></i><i style="height:14px"></i></span></div>
+        <p class="mf-ar">毎月一定の賃料</p>
+        <div class="mf"><div><b>ファンド</b><span>受け取る賃料は<br>毎月同じ</span></div><span class="bars6" aria-hidden="true"><i style="height:20px"></i><i style="height:20px"></i><i style="height:20px"></i><i style="height:20px"></i><i style="height:20px"></i><i style="height:20px"></i></span></div>
+        <p class="mf-ar">毎月計算して、翌月1日に分配</p>
+        <div class="mf on"><div><b>投資家</b><span>配当を受け取る</span></div></div>
+        <div class="tags"><span>それでも配当が減る・出ないことはある</span></div>
+      </div>
+      <div class="float-m" style="right:16px;top:12px" data-m="blue"></div>
+    </div>
+  </div>
+
+  <div class="about reason">
+    <div class="about-text">
+      <i class="rnum">3</i>
+      <h3>損が出たら<br>運営会社のお金から<br>先に減る</h3>
+      <p>運営会社も一緒にお金を出すしくみ。<br>これを「優先劣後」というよ</p>
+    </div>
+    <div class="panel yellow">
+      <div class="card">
+        <small>みんなで100万円出した案件で考えると</small>
+        <div class="pp-legend"><span><i class="s-inv"></i>投資家のお金</span><span><i class="s-sub"></i>運営会社のお金</span><span><i class="s-loss"></i>減ったぶん</span></div>
+        <div class="pp-row">
+          <p class="pp-h">はじめ</p>
+          <div class="split-bar" role="img" aria-label="投資家90万円、運営会社10万円"><span class="s-inv" style="width:90%">90万</span><span class="s-sub" style="width:10%">10万</span></div>
+        </div>
+        <div class="pp-row">
+          <p class="pp-h">5万円の損が出たら</p>
+          <div class="split-bar" role="img" aria-label="投資家90万円のまま、運営会社は5万円に"><span class="s-inv" style="width:90%">90万</span><span class="s-sub" style="width:5%"></span><span class="s-loss" style="width:5%"></span></div>
+          <p class="pp-k">運営会社のお金が減るだけ。<br><b>投資家のお金は90万円のまま</b></p>
+        </div>
+        <div class="pp-row">
+          <p class="pp-h">20万円の損が出たら</p>
+          <div class="split-bar" role="img" aria-label="運営会社のお金は0円、投資家は80万円に"><span class="s-inv" style="width:80%">80万</span><span class="s-loss" style="width:20%">−20万</span></div>
+          <p class="pp-k">運営会社の10万円がなくなって、<br><b class="em-terra">投資家のお金も10万円減る</b></p>
+        </div>
+        <p class="cnote">第1号ファンドの割合<br>（投資家90：運営会社10）で計算。<br>割合はファンドごとにちがうよ</p>
+      </div>
+      <div class="float-m" style="right:16px;top:12px" data-m="yellow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 投資シミュレーション -->
+<section class="sec in" id="simulation">
+  <div class="sec-head">
+    <span class="eyebrow">シミュレーション</span>
+    <h2>10万円を投資したら<br>利益はいくらの想定？</h2>
+  </div>
+  <div class="fund">
+    <span class="tag">実在のファンドの条件で試算</span>
+    <b>第1号 談山旅館『暮雨・朝雪』<br>（京都・嵯峨野）</b>
+    <p class="note">これから募集（12月14日12時〜・先着順）。<br>運用開始は2026年12月25日の予定</p>
+  </div>
+  <div class="trio">
+    <div>想定利回り<br>（年率）<b>8<small>%</small></b></div>
+    <div>予定<br>運用期間<b>12<small>か月</small></b></div>
+    <div>配当の<br>受け取り<b>毎月</b></div>
+  </div>
+  <p class="conds-t">想定利回り＝1年でめざす利益の目安（約束ではない）</p>
+  <div class="conds"><span>利回り8%のまま</span><span>予定どおり12か月で終了</span></div>
+  <p class="conds-t">この2つのとおりに進んだ場合の試算</p>
+  <div class="calc">
+    <div class="cc">投資するお金（元本）<b>100,000<small>円</small></b></div>
+    <span class="down">12か月運用する（予定）</span>
+    <div class="cc">想定の利益（税金を引く前）<b>約8,000<small>円</small></b><span class="f">10万円 × 年8% × 12か月<br>（毎月に分けると約660円ずつ）</span></div>
+    <span class="down">税金20.42%が先に引かれる（源泉徴収）</span>
+    <div class="cc goal">想定の利益（税金を引いた後）<b>約6,366<small>円</small></b><span class="f">8,000円 × (1 − 0.2042)</span></div>
+  </div>
+  <div class="miles" role="img" aria-label="これとは別に、宿主マイルが毎月500マイル、12か月で約6,000マイルたまる目安">
+    <p class="mt">これとは別に、<b>宿主マイル</b>もたまる</p>
+    <div class="mgrid" aria-hidden="true"><i><small>1か月</small>500</i><i><small>2か月</small>500</i><i><small>3か月</small>500</i><i><small>4か月</small>500</i><i><small>5か月</small>500</i><i><small>6か月</small>500</i><i><small>7か月</small>500</i><i><small>8か月</small>500</i><i><small>9か月</small>500</i><i><small>10か月</small>500</i><i><small>11か月</small>500</i><i><small>12か月</small>500</i></div>
+    <p class="tot">12か月で 約<b>6,000</b>マイル</p>
+  </div>
+  <p class="c-text">いちばん下のランク（月0.5%）で計算</p>
+  <p class="facts-t">何マイルで泊まれる？<small>1泊に必要なマイル数の目安<br>（2026年12月1日・公式サイトのシミュレーターより）</small></p>
+  <div class="tiers stay" role="img" aria-label="1泊に必要なマイル数の目安。大阪の九条6,912マイル、大阪の難波10,944マイル、大阪の道頓福居12,096マイル、京都の談山40,560マイル、京都の晴博56,280マイル">
+    <div class="tr"><span class="amt">九条<small>大阪市西区</small></span><span class="tb"><i style="width:12.3%"></i></span><b>6,912</b></div>
+    <div class="tr"><span class="amt">難波<small>大阪市浪速区</small></span><span class="tb"><i style="width:19.4%"></i></span><b>10,944</b></div>
+    <div class="tr"><span class="amt">道頓福居<small>大阪市中央区</small></span><span class="tb"><i style="width:21.5%"></i></span><b>12,096</b></div>
+    <div class="tr"><span class="amt">談山<small>京都市右京区</small></span><span class="tb"><i style="width:72.1%"></i></span><b>40,560</b></div>
+    <div class="tr"><span class="amt">晴博<small>京都市西京区</small></span><span class="tb"><i style="width:100%"></i></span><b>56,280</b></div>
+    <p class="cnote">単位はマイル。大阪は約7,000〜17,000、<br>京都は約28,000〜56,000マイルだったよ。<br>今後1年で予約できる日のうち、<br>いちばん少ない目安</p>
+  </div>
+  <p class="facts-t">1年でたまるマイルだと？<small>想定利回り8%・12か月で計算</small></p>
+  <table class="facts">
+    <tr><th>10万円</th><td>約6,000マイル<small>九条まで、あと912マイル。<br>1年だけだと、<br>まだ1泊に届かないよ</small></td></tr>
+    <tr><th>20万円</th><td>約12,000マイル<small>九条や難波などに1泊</small></td></tr>
+    <tr><th>100万円</th><td>約63,000マイル<small>ランクがBronzeに上がるよ。<br>九条なら9泊、<br>京都の晴博にも1泊</small></td></tr>
+  </table>
+  <p class="c-text">必要なマイル数は、<br>泊まる日・客室で変わるよ。<br>くわしくは公式サイトの<br>シミュレーターで見てみてね</p>
+  <div class="caution">あくまで試算で、<br>利益も元本も約束されていないよ。<br>減ることや、戻るのが遅れることもあるよ</div>
+  <div class="use2">
+    <div><svg class="ic"><use href="#i-home"/></svg><b>配当</b>家計に</div>
+    <div><svg class="ic"><use href="#i-bed"/></svg><b>マイル</b>家族旅行に</div>
+  </div>
+  <p class="recap">どっちの使いみちを考えるのも<br>楽しみのひとつだよね</p>
+  <div class="ctas-c">
+    <a class="btn dark two" href="https://stair-s.com/link.php?i=pijg4gb1uvt0&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="stellavia-sim">公式サイトで<br>詳細を確認する</a>
+  </div>
+  <p class="note c-note">PR｜STELLAVIA公式サイトに移動します</p>
+</section>
+
+<!-- 仕組みとリスク -->
+<section class="sec in" id="risk">
+  <div class="sec-head">
+    <span class="eyebrow">しくみと注意点</span>
+    <h2>どんなしくみ？<br><span class="em-terra">減ることもある？</span></h2>
+  </div>
+  <div class="flow">
+    <div class="step"><b>1</b><p>みんなで<br>お金を出す</p></div>
+    <div class="step"><b>2</b><p>運営会社が<br>ホテルを買う</p></div>
+    <div class="step"><b>3</b><p>ホテル運営会社に<br>貸して賃料を得る</p></div>
+    <div class="step goal"><b>4</b><p>配当と元本を<br>受け取る（予定）</p></div>
+  </div>
+  <div class="lanes">
+    <div class="lane"><span class="lw">運用中（毎月）</span><div class="chain"><i>賃料</i><em>→</em><i class="g">配当</i></div></div>
+    <div class="lane"><span class="lw">終わるとき（予定）</span><div class="chain"><i>ホテルを売る</i><em>→</em><i class="g">元本を返す</i></div></div>
+  </div>
+  <div class="risk-box">
+    <div class="rows">
+      <div class="row"><i class="ri"><svg class="ic"><use href="#i-down"/></svg></i><div><b>元本割れ</b><span>ホテルが想定より安くしか<br>売れないと減ることも</span></div></div>
+      <div class="row"><i class="ri"><svg class="ic"><use href="#i-coin"/></svg></i><div><b>配当が<br>減る・出ない</b><span>空室や宿泊単価の<br>下落の影響を受けることも</span></div></div>
+      <div class="row"><i class="ri"><svg class="ic"><use href="#i-cal"/></svg></i><div><b>予定が変わる</b><span>配当や償還の日程は<br>変わることもある</span></div></div>
+      <div class="row"><i class="ri"><svg class="ic"><use href="#i-swap"/></svg></i><div><b>思うように<br>売れない</b><span>途中で売るには<br>買い手が必要</span></div></div>
+      <div class="row"><i class="ri"><svg class="ic"><use href="#i-bld"/></svg></i><div><b>運営会社のリスク</b><span>会社がつぶれると<br>戻らないことも</span></div></div>
+      <div class="row"><i class="ri"><svg class="ic"><use href="#i-warn"/></svg></i><div><b>ホテルのリスク</b><span>災害・不動産市況の<br>悪化 など</span></div></div>
+    </div>
+  </div>
+  <p class="c-small">くわしくは、ファンドごとの<br>「契約成立前交付書面」で確認してね</p>
+</section>
+
+<!-- 宿主マイルと運営会社 -->
+<section class="sec in" id="record">
+  <div class="sec-head">
+    <span class="eyebrow">宿主マイルと運営会社</span>
+    <h2>投資額が大きいほど<br>マイルのたまり方が<br>変わる</h2>
+  </div>
+  <p class="facts-t">運用残高で決まる5つのランク<small>毎月末の運用残高で決まり、<br>翌月1日にマイルがたまるよ</small></p>
+  <div class="stairs" role="img" aria-label="Regular 50万円未満 月0.5% 有効期限13か月、Bronze 50万〜200万円未満 月0.525% 15か月、Silver 200万〜500万円未満 月0.55% 18か月、Gold 500万〜1,000万円未満 月0.575% 21か月、Master 1,000万円以上 月0.6% 24か月">
+    <div class="st" style="height:46%;background:#f1ecff"><b>Regular</b><em>0.5%</em><small>13か月</small></div>
+    <div class="st" style="height:59%;background:#e4dafc"><b>Bronze</b><em>0.525%</em><small>15か月</small></div>
+    <div class="st" style="height:72%;background:#d5c7f8"><b>Silver</b><em>0.55%</em><small>18か月</small></div>
+    <div class="st" style="height:86%;background:#c4b1f3"><b>Gold</b><em>0.575%</em><small>21か月</small></div>
+    <div class="st" style="height:100%;background:#a993ea"><b>Master</b><em>0.6%</em><small>24か月</small></div>
+  </div>
+  <div class="stairs-x" aria-hidden="true"><span>〜50万</span><span>50万〜</span><span>200万〜</span><span>500万〜</span><span>1,000万〜</span></div>
+  <div class="legend"><span>下：運用残高（円）</span><span>%：月の獲得率</span><span>か月：マイルの有効期限</span></div>
+  <p class="ups-t">ランクが上がると</p>
+  <div class="ups"><span>マイルがたまりやすい</span><span>早めに予約できる</span><span>同時に予約できる部屋</span></div>
+  <p class="c-small">2026年12月1日以降に募集をはじめた<br>ファンドへの投資だけが対象</p>
+  <figure class="material">
+    <img src="/assets/stellavia/rank.jpg" alt="宿主マイルのランク表。運用残高×ランク別獲得率（月0.5〜0.6%）＝毎月の宿主マイル。例：運用残高10万円（REGULAR）で毎月500マイル。REGULAR 50万円未満 0.5%、BRONZE 50万〜200万円未満 0.525%、SILVER 200万〜500万円未満 0.55%、GOLD 500万〜1,000万円未満 0.575%、MASTER 1,000万円以上 0.6%" width="1080" height="1920" loading="lazy">
+    <figcaption>STELLAVIA公式の案内画像</figcaption>
+  </figure>
+  <p class="facts-t">泊まれるホテル<small>2026年11月30日時点・公式サイトより</small></p>
+  <div class="spots">
+    <div><svg class="ic"><use href="#i-pin"/></svg><b>大阪</b>道頓堀・<br>新世界の近く<br>アパートメント<br>ホテル</div>
+    <div><svg class="ic"><use href="#i-pin"/></svg><b>京都</b>嵐山の<br>一棟貸し町屋<br>など</div>
+    <div><svg class="ic"><use href="#i-pin"/></svg><b>白馬</b>160㎡の<br>シャレー<br>（ヴィラ）</div>
+  </div>
+  <p class="c-small">予約した部屋には、<br>家族や友だちと一緒に泊まれるよ</p>
+  <p class="facts-t">府の許可を受けた会社が運営しているよ</p>
+  <table class="facts">
+    <tr><th>運営会社</th><td>Stella Asset株式会社<small>本社は大阪市天王寺区</small></td></tr>
+    <tr><th>不動産特定<br>共同事業</th><td>大阪府知事 第22号<small>第1号事業・第2号事業<br>（電子取引業務を行う）</small></td></tr>
+    <tr><th>ホテルの運営</th><td>TJ BROTHERS GROUP<small>京都・大阪・白馬で運営</small></td></tr>
+  </table>
+  <p class="c-small warn">「宿主マイル」の制度は<br>2026年12月にはじまったばかり。<br>制度の中身は変わることもあるよ</p>
+</section>
+
+<!-- キャンペーン（下のスクリプトの CAMPAIGN で切り替え） -->
+<section class="sec in" id="campaign" data-campaign hidden>
+  <div class="sec-head">
+    <span class="eyebrow">キャンペーン</span>
+    <h2>はじめての宿主登録で<br>3,000マイル</h2>
+  </div>
+  <div class="cp-flow" role="img" aria-label="はじめて宿主登録をして、本人確認まで完了すると、宿主マイル3,000マイル">
+    <div class="cpf"><i>1</i>はじめて<br>宿主登録</div>
+    <em>→</em>
+    <div class="cpf"><i>2</i>本人確認<br>まで完了</div>
+    <em>→</em>
+    <div class="cpf goal"><b>3,000</b>マイル</div>
+  </div>
+  <div class="cp-meta"><span class="ok">投資しなくてOK</span><span>1人1回</span><span>2026年11月24日（火）〜</span></div>
+  <ul class="cp-notes">
+    <li>登録の申請だけでは対象外。<br>本人確認の完了が条件</li>
+    <li>マイルは現金や<br>他のポイントにできない</li>
+    <li>終わるときは<br>公式サイトで事前に告知。<br>主催はStella Asset株式会社</li>
+  </ul>
+  <figure class="material">
+    <img src="/assets/stellavia/campaign.jpg" alt="キャンペーン実施中。初回ファンドへの投資で最大40,000マイルをプレゼント。期間は2026年12月14日（月）12時〜12月21日（月）15時。宿主登録で3,000マイル、さらに初回ファンドへの投資で、30万円以上3,000マイル、50万円以上6,000マイル、100万円以上15,000マイル、200万円以上で最大40,000マイル" width="1080" height="1920" loading="lazy">
+    <figcaption>STELLAVIA公式の案内画像</figcaption>
+  </figure>
+  <div class="faq">
+    <details><summary>第1号ファンドに<br>投資したときの特典を見る</summary>
+      <div class="more-in">
+        <p class="facts-t">初回ファンド 投資キャンペーン</p>
+        <table class="facts narrow">
+          <tr><th>期間</th><td>2026年12月14日（月）<br>12時〜<br>12月21日（月）15時</td></tr>
+          <tr><th>条件</th><td>入金の確認まで完了<small>付与は2027年1月中旬ごろ</small></td></tr>
+        </table>
+        <div class="tiers" role="img" aria-label="投資額30万円以上で3,000マイル、50万円以上で6,000マイル、100万円以上で15,000マイル、200万円以上で最大40,000マイル">
+          <div class="tr"><span class="amt">30万円〜</span><span class="tb"><i style="width:7.5%"></i></span><b>3,000</b></div>
+          <div class="tr"><span class="amt">50万円〜</span><span class="tb"><i style="width:15%"></i></span><b>6,000</b></div>
+          <div class="tr"><span class="amt">100万円〜</span><span class="tb"><i style="width:37.5%"></i></span><b>15,000</b></div>
+          <div class="tr"><span class="amt">200万円〜</span><span class="tb"><i style="width:100%"></i></span><b><small>最大</small>40,000</b></div>
+          <p class="cnote">単位はマイル。ランクでたまるマイルとは別</p>
+        </div>
+        <ul class="cp-notes">
+          <li>先着順なので、<br>投資できないこともある</li>
+        </ul>
+        <p class="caution">特典のために、<br>無理に投資額を増やさないでね。<br>投資にはリスクがあって、<br>元本保証はないよ</p>
+      </div>
+    </details>
+  </div>
+  <p class="c-small">2026年11月30日に公式サイトで確認。<br>くわしい条件は公式のキャンペーンページで確認してね</p>
+</section>
+
+<!-- 登録から投資までの流れ -->
+<section class="sec in" id="steps">
+  <div class="sec-head">
+    <span class="eyebrow">はじめ方</span>
+    <h2>登録から<br>ホテルに泊まるまで</h2>
+  </div>
+  <div class="steps3 steps4">
+    <div class="step"><div class="m-peek" data-m="pink" data-face="happy"></div><b>1</b><h3>無料で宿主登録</h3><p>スマホで会員登録して<br>本人確認をする</p></div>
+    <div class="step"><b>2</b><h3>ファンドを選んで投資</h3><p>想定利回り・運用期間・<br>リスクを読んで申し込む</p></div>
+    <div class="step"><b>3</b><h3>配当とマイルを受け取る</h3><p>運用残高に応じて<br>マイルが毎月たまる</p></div>
+    <div class="step on"><b>4</b><h3>マイルでホテルを予約</h3><p>マイページで<br>日程・人数・部屋を選ぶ</p></div>
+  </div>
+  <div class="keys">
+    <div class="rows">
+      <div class="row"><i class="dot"></i><div><b>会員登録だけでは<br>投資したことにはならないよ</b></div></div>
+      <div class="row"><i class="dot"></i><div><b>1口1万円。最低いくらから<br>投資できるかは、<br>ファンドごとに確認してね</b></div></div>
+      <div class="row"><i class="dot"></i><div><b>先着順のファンドは<br>投資できないこともあるよ</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec in" id="faq">
+  <div class="sec-head"><span class="eyebrow">よくある質問</span><h2>よくある質問</h2></div>
+  <div class="faq">
+    <details><summary>登録にお金はかかる？</summary><p>かからないよ。<br>宿主登録は無料と<br>公式で案内されているよ。</p></details>
+    <details><summary>マイルがもらえるぶん<br>配当は少ない？</summary><p>公式の案内では「いいえ」。<br>マイルは運営会社がつける特典で、<br>配当とは別だよ。</p></details>
+    <details><summary>途中でお金を<br>引き出せる？</summary><p>運用期間中に、持っているぶんを<br>ほかの会員に売る申し込みができるよ。<br>ただ買い手が必要で、<br>希望の時期・値段で売れるとは限らないよ。</p></details>
+    <details><summary>入れたお金が<br>減ることはある？</summary><p>あるよ。元本保証はないから<br>入れた額より減って<br>戻ることもあるよ。</p></details>
+    <details><summary>運用が終わったら<br>マイルはどうなる？</summary><p>運用残高がなくなった月からは<br>たまらなくなるよ。<br>たまったマイルには<br>有効期限（13〜24か月）があるよ。</p></details>
+    <details><summary>手数料や税金は？</summary>
+      <table class="mini">
+        <tr><th>宿主登録</th><td>0円</td></tr>
+        <tr><th>ファンドの申し込み</th><td>0円</td></tr>
+        <tr><th>途中で売る</th><td>0円</td></tr>
+        <tr><th>出金（日本の銀行）</th><td>1回1,000円</td></tr>
+        <tr><th>配当にかかる税金</th><td>20.42%</td></tr>
+      </table>
+      <p>税金は配当から先に引かれるよ（雑所得）。<br>確定申告が必要なこともあるよ。</p></details>
+  </div>
+  <p class="c-small">2026年11月30日時点の公式サイトの情報だよ</p>
+</section>
+
+<!-- 最終CTA -->
+<section class="end in" id="last">
+  <div class="avatar idle" id="endAvatar" role="button" tabindex="0" aria-label="めんだこさんを跳ねさせる"></div>
+  <span class="eyebrow">さいごに</span>
+  <h2>まずは公式サイトで<br>ファンドとホテルを<br>見てみよう</h2>
+  <a class="ig" href="https://www.instagram.com/hikaru_money__/" target="_blank" rel="noopener">
+    <img src="/assets/hikaru.jpg" alt="ひかる" width="56" height="56">
+    <span><b>@hikaru_money__</b></span>
+    <i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</i>
+  </a>
+  <p>宿主登録は無料。<br>ファンドの条件や泊まれるホテルは<br>公式サイトで見てみてね</p>
+  <div class="ctas">
+    <a class="btn dark two" href="https://stair-s.com/link.php?i=pijg4gb1uvt0&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="stellavia-bottom">公式サイトで<br>詳細を確認する</a>
+  </div>
+  <p class="note">PR｜STELLAVIA公式サイトに移動します</p>
+  <p class="role">わからないことは<br><span class="em">InstagramのDMで聞いてね</span></p>
+  <div class="ctas one">
+    <a class="btn ghost" href="https://www.instagram.com/hikaru_money__/" target="_blank" rel="noopener">Instagramで質問する</a>
+  </div>
+</section>
+
+<footer><div class="in">
+  <span>このページはアフィリエイト広告（PR）を含みます。<br>
+  投資にはリスクがあり、元本は保証されません。<br>
+  想定利回りは、将来の成果を<br>約束するものではありません。<br>
+  宿主マイルの制度は変更されることがあります。<br>
+  数字は2026年11月30日時点で<br>STELLAVIA公式サイトから確認したものです。<br>
+  最終的な判断は、ご自身でお願いします。</span>
+  <span><a href="/">トップ</a>　<a href="/policy/">運営方針・免責事項</a>　© hikaru_money__</span>
+</div></footer>
+
+<script>
+// もち型キャラ（viewBox 0 0 200 200）。丸い頭から下へわずかに広がるガムドロップ形（くびれなし・すそは丸く）
+const MOCHI_COLORS={
+  green:'#74c95a', teal:'#2ec4a6', mint:'#6fd39a', yellow:'#ffc94a', coral:'#ff8a65', lavender:'#b8a4ee', blue:'#5aa9f0', pink:'#f48fc0',
+};
+const MOCHI_BODY='M100 38C136 38 150 68 154 100C156 122 160 136 160 148C160 172 138 182 100 182C62 182 40 172 40 148C40 136 44 122 46 100C50 68 64 38 100 38Z';
+function mMix(hex,to,f){const n=parseInt(hex.slice(1),16);const a=[n>>16,(n>>8)&255,n&255];const b=to==='w'?[255,255,255]:[0,0,0];return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*f).toString(16).padStart(2,'0')).join('');}
+let mochiSeq=0;
+function mochiFace(o,ink){
+  const face=o.face||'normal', size=o.eyes||'s';
+  const E={s:[4.2,5.6,12],m:[6,8,13],l:[8,11,15]}[size];
+  const lx=({left:-4,right:4})[o.look]||0, ly=({up:-4,down:4})[o.look]||0;
+  const y=100+ly, x1=100-E[2]+lx, x2=100+E[2]+lx;
+  const w=E[0]*1.6;
+  const one=x=>{
+    if(face==='happy') return `<path d="M${x-w} ${y+2}Q${x} ${y-w*1.3} ${x+w} ${y+2}" stroke="${ink}" stroke-width="${size==='s'?3:4}" stroke-linecap="round" fill="none"/>`;
+    if(face==='sleepy') return `<path d="M${x-w} ${y}Q${x} ${y+w*.8} ${x+w} ${y}" stroke="${ink}" stroke-width="${size==='s'?3:4}" stroke-linecap="round" fill="none"/>`;
+    const k=face==='surprise'?1.25:1;
+    return `<ellipse cx="${x}" cy="${y}" rx="${E[0]*k}" ry="${E[1]*k}" fill="${ink}"/>`;
+  };
+  let mouth='';
+  if(o.mouth!==false){
+    const my=y+E[1]+7, mw=size==='l'?6:5;
+    mouth = face==='surprise'
+      ? `<ellipse cx="${100+lx}" cy="${my+1}" rx="3" ry="3.6" fill="${ink}"/>`
+      : `<path d="M${100+lx-mw} ${my}Q${100+lx} ${my+mw*1.1} ${100+lx+mw} ${my}" stroke="${ink}" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
+  }
+  return `<g class="eyes">${one(x1)}${one(x2)}</g>${mouth}`;
+}
+function mochi(o){
+  o=o||{}; const c=MOCHI_COLORS[o.color||'green']; const id='m'+(++mochiSeq);
+  const ink=mMix(c,'k',.72);
+  const soft=o.shade!=='flat';
+  const defs=soft?`<defs>
+<radialGradient id="${id}g" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="${mMix(c,'w',.38)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${mMix(c,'k',.22)}"/></radialGradient>
+<linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<radialGradient id="${id}h" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>`:'';
+  const fill=soft?`url(#${id}g)`:c;
+  const arms='';
+  const extra=soft?`<path d="${MOCHI_BODY}" fill="url(#${id}s)"/><ellipse cx="82" cy="58" rx="16" ry="10" fill="url(#${id}h)" transform="rotate(-28 82 58)"/>`:'';
+  const ground=o.ground===false?'':`<ellipse cx="100" cy="187" rx="${soft?62:58}" ry="7" fill="${mMix(c,'k',.5)}" opacity="${soft?.18:.14}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="mochi">${defs}${o.bg?`<rect width="200" height="200" fill="${o.bg}"/>`:''}${ground}<g class="body"><path d="${MOCHI_BODY}" fill="${fill}"/>${arms}${extra}${mochiFace(o,ink)}</g></svg>`;
+}
+const MOCHI={mochi,COLORS:MOCHI_COLORS};
+if(typeof module!=='undefined')module.exports=MOCHI;
+
+</script>
+<script>
+// キャンペーンの表示切り替え
+// 開催時：CAMPAIGN.on を true にして、end（最終日）と本文を書き換える。
+// 最終日を過ぎたら、on のままでも自動で隠れる。
+// 2026-11-30：宿主登録キャンペーン（終了日未定）・初回ファンド（12/21まで）。
+//   アフィリエイトリンク経由で対象になるかは未確認
+var CAMPAIGN = { on: true, end: '2026-12-21' };
+(function () {
+  if (CAMPAIGN.on && new Date() <= new Date(CAMPAIGN.end + 'T23:59:59+09:00')) {
+    document.querySelectorAll('[data-campaign]').forEach(function (el) { el.hidden = false; });
+  }
+  // 目次の番号：キャンペーンが出ているかどうかで、後ろの番号をつめる
+  var n = document.querySelector('.toc a[href="#campaign"]').hidden ? 5 : 6;
+  document.querySelectorAll('.toc [data-n]').forEach(function (el) { el.textContent = n++; });
+})();
+(function(){
+  const B={eyes:'s',mouth:true,shade:'soft'}, NG={...B,ground:false};
+  const $=s=>document.querySelector(s);
+  $('#logo').innerHTML=mochi({...NG,color:'lavender'})+'TOP';
+  $('#heroAvatar').innerHTML=mochi({...B,color:'lavender'});
+  $('#endAvatar').innerHTML=mochi({...B,color:'lavender',face:'happy'});
+  document.querySelectorAll('[data-m]').forEach(el=>{el.innerHTML=mochi({...NG,color:el.dataset.m,face:el.dataset.face||'normal',look:el.classList.contains('float-m')?'left':'none'});});
+  function hop(el){const s=el.querySelector('svg');if(!s)return;s.classList.remove('hop');void s.getBoundingClientRect();s.classList.add('hop');}
+  document.querySelectorAll('.avatar').forEach(el=>{el.addEventListener('click',()=>hop(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hop(el);}});});
+  const nav=$('#nav');const onS=()=>nav.classList.toggle('float',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+})();
+</script>
+</body>
+</html>
