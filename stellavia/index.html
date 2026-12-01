@@ -252,7 +252,6 @@ body{margin:0}
 .hero .lead b{color:var(--ink);font-weight:500}
 .hero .note{margin-top:14px;text-align:center}
 .hero .note a{color:var(--ink)}
-.banner-ph{margin:36px auto 0;max-width:860px;aspect-ratio:2/1;border-radius:var(--r-xl);background:radial-gradient(120% 90% at 20% 0%,#efe9ff 0%,#cdbcf6 45%,#a993ea 100%);display:grid;place-items:center;color:rgba(13,13,13,.55);font-size:13px}
 .btn.pending{background:#e9e9e7;color:var(--sub);cursor:default;border-color:transparent}
 .btn.pending:active{transform:none}
 .btn.two{height:auto;min-height:44px;padding:9px 22px;line-height:1.5;text-align:center;justify-content:center}
@@ -441,6 +440,8 @@ footer a{color:var(--ink)}
 .spots div{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 6px;text-align:center;font-size:11.5px;color:var(--sub);line-height:1.55}
 .spots .ic{width:22px;height:22px;display:block;margin:0 auto;color:#8a6fd6}
 .spots b{display:block;font-size:16px;color:var(--ink);font-weight:500;margin:2px 0 4px}
+/* 最初の画面のボタンは、幅に関係なく縦に並べる */
+.hero .ctas{flex-direction:column;align-items:center}
 /* 公式の案内画像（縦長） */
 .material{max-width:380px;margin:26px auto 0}
 .material img{display:block;width:100%;height:auto;border-radius:var(--r-xl);box-shadow:0 18px 40px rgba(40,10,80,.16)}
@@ -508,7 +509,6 @@ footer a{color:var(--ink)}
     <span><svg class="ic"><use href="#i-yen"/></svg>配当</span><b>＋</b><span class="mile"><svg class="ic"><use href="#i-bed"/></svg>泊まれるマイル</span>
   </div>
 
-  <div class="banner-ph">バナー（準備中）</div>
 
   <div class="ctas">
     <a class="btn dark two" href="https://stair-s.com/link.php?i=pijg4gb1uvt0&amp;m=miinu5v2nrsu" target="_blank" rel="sponsored noopener" data-affiliate-slot="stellavia-fv">公式サイトで<br>詳細を確認する</a>
