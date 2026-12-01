@@ -441,11 +441,16 @@ footer a{color:var(--ink)}
 .spots .ic{width:22px;height:22px;display:block;margin:0 auto;color:#8a6fd6}
 .spots b{display:block;font-size:16px;color:var(--ink);font-weight:500;margin:2px 0 4px}
 /* 登録ボタン：横長・黒の落ち着いた色。右の矢印で「ここを押す」と分かるように */
-.btn.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,360px);height:auto;min-height:56px;margin-left:auto;margin-right:auto;padding:10px 10px 10px 24px;border-radius:99px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;letter-spacing:.04em;transition:transform .15s,background .15s}
+.btn.cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,360px);height:48px;margin-left:auto;margin-right:auto;padding:0 8px 0 22px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;letter-spacing:.04em;transition:transform .15s,background .15s}
 .btn.cta:hover{background:#2b2b2b}
 .btn.cta:active{transform:scale(.98)}
 .btn.cta .cta-t{flex:1;text-align:center}
-.btn.cta .cta-ar{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-style:normal;font-size:16px;font-weight:500}
+.btn.cta .cta-ar{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-style:normal;font-size:14px;font-weight:500;animation:ctaNudge 1.6s ease-in-out infinite}
+/* 強調：ときどき光が左から右へ流れる＋矢印が右へ小さく動く */
+.btn.cta::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);animation:ctaShine 3.2s ease-in-out infinite}
+@keyframes ctaShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@keyframes ctaNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.btn.cta::after,.btn.cta .cta-ar{animation:none}}
 .hero .ctas .btn.ghost{width:min(100%,360px);justify-content:center;height:48px;font-size:14px;margin-top:12px}
 .ctas-c .btn.cta,.ctas .btn.cta{margin-top:20px}
 /* 最初の画面のボタンは、幅に関係なく縦に並べる */
