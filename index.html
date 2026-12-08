@@ -267,6 +267,11 @@ footer a{color:var(--ink)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .me .buddy{position:absolute;right:-30%;bottom:1%;width:36%;margin:0;animation:bob 4.5s ease-in-out -1.6s infinite}
 .me .buddy svg{display:block;width:100%;height:auto}
+/* めんだこさんの吹き出し（--bubble：トップだけ） */
+.me .say{position:absolute;right:-34%;bottom:24%;z-index:2;padding:6px 10px;border-radius:14px;background:#fff;border:1.5px solid #d9d2ea;color:var(--ink);font-size:12px;font-weight:700;line-height:1.45;text-align:center;white-space:nowrap;text-decoration:none;box-shadow:0 4px 12px rgba(74,58,108,.08);animation:bob 4.5s ease-in-out -1.6s infinite}
+.me .say small{display:block;font-size:10.5px;font-weight:500;color:var(--sub)}
+.me .say::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;background:#fff;border-right:1.5px solid #d9d2ea;border-bottom:1.5px solid #d9d2ea;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.me .say{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.me img,.me svg.face,.me .buddy,.me.blink .eyes{animation:none!important}}
 /*me-avatar:end*/
 </style>
@@ -281,7 +286,7 @@ footer a{color:var(--ink)}
 </nav>
 
 <header class="hero in" id="top">
-  <div class="me" data-pose="wave" data-face="normal" role="button" tabindex="0" aria-label="ひかるの分身キャラ（タップすると反応するよ）"><div class="fig"><img alt="ひかるの分身キャラ" width="560" height="915"><svg class="face" viewBox="260 20 750 1225" aria-hidden="true"></svg></div><div class="buddy" id="heroAvatar"></div></div>
+  <div class="me" data-pose="wave" data-face="normal" role="button" tabindex="0" aria-label="ひかるの分身キャラ（タップすると反応するよ）"><div class="fig"><img alt="ひかるの分身キャラ" width="560" height="915"><svg class="face" viewBox="260 20 750 1225" aria-hidden="true"></svg></div><a class="say" href="#guide">相棒の<br>めんだこさん<small>どんな子？ →</small></a><div class="buddy" id="heroAvatar"></div></div>
   <h1>今をたのしむ。<br>未来もあきらめない。</h1>
   <p class="lead">マネするだけで始められる投資を、<br>図解でまとめたノートだよ。</p>
   <div class="ctas">
@@ -380,7 +385,7 @@ footer a{color:var(--ink)}
     <div>
       <span class="eyebrow">Guide</span>
       <h2>サイトの案内役、<br>めんだこさんだよ</h2>
-      <p>メンダコがモチーフの案内役。<br>ページのあちこちで、<br>いっしょに進めてくれるよ。<br>体の色は、話の内容のしるし。</p>
+      <p>ひかるの相棒で、<br>娘が大好きな深海の生き物<br>「メンダコ」がモチーフ。<br>ページのあちこちで、<br>いっしょに進めてくれるよ。<br>体の色は、話の内容のしるし。</p>
     </div>
     <div class="legend" id="lineup"></div>
   </div>
@@ -485,7 +490,7 @@ document.querySelectorAll('.me').forEach(el=>{
   el.querySelector('img').src=SRC[el.dataset.pose]||Object.values(SRC)[0];draw(el,face);
   const blink=()=>{el.classList.remove('blink');void el.offsetWidth;el.classList.add('blink');setTimeout(()=>el.classList.remove('blink'),170);};
   if(!still)(function loop(){setTimeout(()=>{if(face==='normal'){blink();if(Math.random()<.25)setTimeout(blink,260);}loop();},2500+Math.random()*3000);})();
-  const react=e=>{if(e&&e.target.closest('.buddy'))return;if(busy)return;busy=true;face='surprise';draw(el,face);hopBuddy(el);
+  const react=e=>{if(e&&e.target.closest('.buddy,.say'))return;if(busy)return;busy=true;face='surprise';draw(el,face);hopBuddy(el);
     setTimeout(()=>{face='happy';draw(el,face);},450);setTimeout(()=>{face=rest;draw(el,face);busy=false;},1500);};
   el.addEventListener('click',react);
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();react();}});
